@@ -259,28 +259,15 @@ summary:focus-visible {
 
 .hero-section {
   position: relative;
-  display: grid;
+  display: flex;
   min-height: min(790px, calc(100svh - 78px));
-  grid-template-columns: minmax(0, 1.04fr) minmax(360px, 0.96fr);
   align-items: center;
-  gap: clamp(2rem, 5vw, 5rem);
+  justify-content: center;
   padding-block: clamp(5.5rem, 10vw, 8.5rem) 7rem;
 }
 
-.hero-copy {
-  position: relative;
-  z-index: 1;
-  max-width: 690px;
-  animation: hero-enter 720ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
-}
 
-.hero-eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 0.7rem;
-}
 
-.hero-copy h1,
 .project-hero h1 {
   margin: 1.55rem 0 1.7rem;
   font-family: var(--display);
@@ -290,27 +277,13 @@ summary:focus-visible {
   line-height: 0.99;
 }
 
-.hero-copy h1 span,
 .project-hero h1 span,
 .contact-inner h2 span,
 .not-found h1 span {
   color: var(--accent);
 }
 
-.hero-lead {
-  max-width: 570px;
-  margin: 0;
-  color: var(--secondary);
-  font-size: clamp(1.02rem, 1.4vw, 1.2rem);
-  line-height: 1.85;
-}
 
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-top: 2.1rem;
-}
 
 .button {
   display: inline-flex;
@@ -357,15 +330,6 @@ summary:focus-visible {
   font-size: 1rem;
 }
 
-.hero-footnote {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.55rem 1rem;
-  align-items: baseline;
-  margin-top: 4rem;
-  color: var(--muted);
-  font-size: 0.76rem;
-}
 
 .hero-footnote .mono-label {
   font-size: 0.61rem;
@@ -374,8 +338,7 @@ summary:focus-visible {
 .hero-art-wrap {
   position: relative;
   width: 100%;
-  max-width: 590px;
-  justify-self: end;
+  max-width: 760px;
   animation: hero-enter 860ms 120ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
@@ -642,8 +605,7 @@ summary:focus-visible {
   line-height: 1.75;
 }
 
-.tag-list,
-.stack-tags {
+.tag-list {
   display: flex;
   flex-wrap: wrap;
   gap: 0.45rem;
@@ -757,9 +719,6 @@ summary:focus-visible {
   font-size: clamp(2.5rem, 5vw, 4.8rem);
 }
 
-.about-copy h2 span {
-  color: var(--muted);
-}
 
 .about-copy p {
   max-width: 720px;
@@ -768,69 +727,7 @@ summary:focus-visible {
   line-height: 1.9;
 }
 
-.about-copy .text-link {
-  margin-top: 0.6rem;
-}
 
-.stack-section {
-  background: #0d131e;
-}
-
-.stack-groups {
-  border-top: 1px solid var(--line);
-}
-
-.stack-group {
-  display: grid;
-  grid-template-columns: 90px minmax(0, 1fr);
-  gap: 1.5rem;
-  padding-block: 2rem;
-  border-bottom: 1px solid var(--line);
-}
-
-.stack-group-index {
-  padding-top: 0.35rem;
-  color: var(--accent);
-  font-family: var(--mono);
-  font-size: 0.75rem;
-}
-
-.stack-group-content {
-  display: grid;
-  grid-template-columns: minmax(200px, 0.8fr) minmax(0, 1.2fr);
-  align-items: start;
-  gap: 0.5rem 2rem;
-}
-
-.stack-group-content h3 {
-  margin: 0;
-  font-family: var(--display);
-  font-size: 1.35rem;
-  font-weight: 550;
-  letter-spacing: -0.04em;
-}
-
-.stack-group-content p {
-  grid-column: 1;
-  margin: 0.5rem 0 0;
-  color: var(--muted);
-  font-size: 0.8rem;
-  line-height: 1.65;
-}
-
-.stack-tags {
-  grid-column: 2;
-  grid-row: 1 / span 2;
-  margin: 0;
-}
-
-.stack-tags li {
-  padding: 0.58rem 0.8rem;
-  border: 1px solid var(--line-strong);
-  border-radius: 0.6rem;
-  color: #c8d2e4;
-  font-size: 0.78rem;
-}
 
 .contact-section {
   position: relative;
@@ -848,6 +745,12 @@ summary:focus-visible {
   gap: 3rem;
 }
 
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
 .contact-inner h2 {
   margin: 1rem 0 0;
   font-family: var(--display);
@@ -857,13 +760,6 @@ summary:focus-visible {
   line-height: 1.02;
 }
 
-.contact-action p {
-  max-width: 390px;
-  margin: 0 0 1.5rem;
-  color: var(--secondary);
-  font-size: 0.9rem;
-  line-height: 1.8;
-}
 
 .contact-index {
   position: absolute;
@@ -1302,15 +1198,6 @@ summary:focus-visible {
     --gutter: clamp(1.25rem, 4vw, 2.5rem);
   }
 
-  .hero-section {
-    grid-template-columns: minmax(0, 1fr) minmax(300px, 0.82fr);
-    gap: 2rem;
-  }
-
-  .hero-copy h1 {
-    font-size: clamp(3.35rem, 7vw, 5.5rem);
-  }
-
   .hero-visual {
     min-height: 340px;
   }
@@ -1340,26 +1227,11 @@ summary:focus-visible {
 
   .hero-section {
     min-height: auto;
-    grid-template-columns: 1fr;
-    gap: 3rem;
-    padding-block: 5.5rem 5rem;
-  }
-
-  .hero-copy {
-    max-width: 650px;
-  }
-
-  .hero-copy h1 {
-    font-size: clamp(3.4rem, 10.5vw, 5.8rem);
-  }
-
-  .hero-lead {
-    max-width: 610px;
+    padding-block: 4.5rem 5rem;
   }
 
   .hero-art-wrap {
-    max-width: 560px;
-    justify-self: center;
+    max-width: 620px;
   }
 
   .hero-visual {
@@ -1488,29 +1360,6 @@ summary:focus-visible {
     padding-top: 4.5rem;
   }
 
-  .hero-copy h1 {
-    font-size: clamp(2.65rem, 11vw, 3.9rem);
-    letter-spacing: -0.09em;
-  }
-
-  .hero-eyebrow {
-    font-size: 0.6rem;
-    letter-spacing: 0.07em;
-  }
-
-  .hero-actions {
-    align-items: stretch;
-    flex-direction: column;
-  }
-
-  .hero-actions .button {
-    width: 100%;
-  }
-
-  .hero-footnote {
-    margin-top: 2.5rem;
-  }
-
   .hero-visual {
     min-height: 310px;
     border-radius: 1.1rem;
@@ -1603,10 +1452,8 @@ summary:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-copy,
   .hero-art-wrap,
   .work-card,
-  .stack-group,
   .about-copy,
   .contact-action {
     animation: none !important;

@@ -1,10 +1,14 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-test("homepage presents the developer and exactly two selected projects", async ({ page }) => {
+test("homepage presents the artwork, About copy, two projects, and contact links", async ({ page }) => {
   await page.goto("/");
   await expect(page).toHaveTitle("Kepp — Software Developer");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Turning ideas");
+  await expect(page.locator(".hero-section h1")).toHaveText("Kepp — personal developer portfolio");
+  await expect(page.locator(".hero-section h1")).toBeHidden();
+  await expect(page.locator(".hero-visual")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Just clicking keys." })).toBeVisible();
+  await expect(page.getByText("Building things, exploring ideas and figuring out how they work.")).toBeVisible();
   await expect(page.getByRole("link", { name: /Shinu OS/ })).toHaveAttribute(
     "href",
     "/work/shinu-os/",
@@ -14,20 +18,28 @@ test("homepage presents the developer and exactly two selected projects", async 
     "/work/whoami/",
   );
   await expect(page.locator(".work-card")).toHaveCount(2);
-  await expect(
-    page.locator(".hero-actions").getByRole("link", { name: /GitHub profile/ }),
-  ).toHaveAttribute("href", "https://github.com/nefei1");
+  await expect(page.locator("#contact").getByRole("link", { name: /GitHub/ })).toHaveAttribute(
+    "href",
+    "https://github.com/nefei1",
+  );
+  await expect(page.locator("#contact").getByRole("link", { name: /Telegram/ })).toHaveAttribute(
+    "href",
+    "https://t.me/Kepptix",
+  );
+  await expect(page.locator(".footer-bottom")).not.toContainText("Designed & built with care.");
 });
 
 test("primary navigation reaches every homepage section", async ({ page }) => {
   await page.goto("/");
-  for (const section of ["work", "about", "stack", "contact"]) {
+  for (const section of ["work", "about", "contact"]) {
     await expect(page.locator("#" + section)).toHaveCount(1);
     await expect(page.locator('a[href="/#' + section + '"]').first()).toHaveAttribute(
       "href",
       "/#" + section,
     );
   }
+  await expect(page.locator("#stack")).toHaveCount(0);
+  await expect(page.locator('a[href="/#stack"]')).toHaveCount(0);
 });
 
 test("both case studies render accurate project information and source links", async ({ page }) => {
@@ -61,7 +73,9 @@ test("mobile navigation is keyboard and touch discoverable", async ({ page, isMo
     await page.keyboard.press("Enter");
     await expect(menu).toHaveAttribute("open", "");
     await expect(menu.getByRole("link", { name: "Work" })).toBeVisible();
-    await expect(menu.getByRole("link", { name: "Stack" })).toBeVisible();
+    await expect(menu.getByRole("link", { name: "About" })).toBeVisible();
+    await expect(menu.getByRole("link", { name: "Contact" })).toBeVisible();
+    await expect(menu.getByRole("link", { name: "Stack" })).toHaveCount(0);
     await page.keyboard.press("Enter");
     await expect(menu).not.toHaveAttribute("open", "");
     await menu.locator("summary").click();
@@ -178,7 +192,8 @@ test("the content remains available when JavaScript is disabled", async ({ brows
   });
   const page = await context.newPage();
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Turning ideas");
+  await expect(page.locator(".hero-section h1")).toBeHidden();
+  await expect(page.locator(".hero-visual")).toBeVisible();
   await expect(page.getByRole("link", { name: /Shinu OS/ })).toBeVisible();
   await page.goto("/work/whoami/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Who am I?");

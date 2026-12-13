@@ -2,9 +2,10 @@ export const site = {
   name: "Kepp",
   title: "Kepp — Software Developer",
   description:
-    "I build Python applications and explore low-level systems programming with Rust — from user-facing interactions to the foundations underneath.",
+    "A personal portfolio by Kepp featuring Shinu OS and Who am I? — two independent software projects.",
   url: "https://nefei1.github.io",
   github: "https://github.com/nefei1",
+  telegram: "https://t.me/Kepptix",
 } as const;
 
 export function absoluteUrl(pathname: string): string {
