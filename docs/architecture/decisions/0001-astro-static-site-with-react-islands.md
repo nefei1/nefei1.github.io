@@ -35,7 +35,6 @@ The generated site is published as a static dist artifact by GitHub Actions. Onl
 - https://docs.astro.build/en/guides/integrations-guide/react/
 - https://docs.astro.build/en/guides/deploy/github/
 
-
 ## CI execution environment and change classification
 
 The CI pipeline uses GitHub-hosted Ubuntu 24.04 runners rather than a project-specific Docker image. This is a deliberate trade-off for this static-only site: the toolchain is controlled by the exact Node.js version, committed npm lockfile, pinned Playwright package/browser revisions, and pinned GitHub Actions. Playwright installs the matching browser binaries and their system dependencies through its supported installer. The project has no database, emulator, privileged operation, or long-running service that would benefit from a custom container image. Reconsider a dedicated CI image if the site gains service-backed integration tests or repeated environment setup becomes a measurable bottleneck.
