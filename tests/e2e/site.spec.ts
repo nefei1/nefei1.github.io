@@ -6,6 +6,10 @@ test("homepage shows the updated content and contact links", async ({ page }) =>
   await expect(page).toHaveTitle("Kepp — Software Developer");
   await expect(page.locator(".hero-section h1")).toHaveClass("sr-only");
   await expect(page.locator(".hero-visual")).toBeVisible();
+  await expect(page.locator(".hero-art-index, .hero-art-note")).toHaveCount(0);
+  await expect(page.locator(".section-intro, .work-more, .about-mark, .contact-index")).toHaveCount(
+    0,
+  );
   await expect(page.locator("#about h2")).toHaveText("Just clicking keys.");
   await expect(page.locator(".about-copy p")).toHaveText(
     "Building things, exploring ideas and figuring out how they work.",
@@ -83,6 +87,23 @@ test("mobile navigation is keyboard and touch discoverable", async ({ page, isMo
     await expect(menu.getByRole("link", { name: "Contact" })).toBeVisible();
   } else {
     await expect(page.getByRole("navigation", { name: "Primary navigation" })).toBeVisible();
+  }
+});
+
+test("homepage section spacing is compact on desktop and mobile", async ({ page }) => {
+  for (const width of [390, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/");
+    const paddings = await page
+      .locator("#work, #about, #contact")
+      .evaluateAll((sections) =>
+        sections.map((section) => Number.parseFloat(getComputedStyle(section).paddingBlockStart)),
+      );
+    const maximumPadding = width < 761 ? 56 : 80;
+    expect(paddings).toHaveLength(3);
+    for (const padding of paddings) {
+      expect(padding).toBeLessThanOrEqual(maximumPadding);
+    }
   }
 });
 

@@ -138,8 +138,7 @@ summary:focus-visible {
   letter-spacing: -0.09em;
 }
 
-.wordmark span,
-.about-mark span {
+.wordmark span {
   color: var(--accent);
 }
 
@@ -260,10 +259,10 @@ summary:focus-visible {
 .hero-section {
   position: relative;
   display: flex;
-  min-height: min(790px, calc(100svh - 78px));
+  min-height: min(680px, calc(100svh - 78px));
   align-items: center;
   justify-content: center;
-  padding-block: clamp(5.5rem, 10vw, 8.5rem) 7rem;
+  padding-block: clamp(3rem, 7vw, 5rem) 4.5rem;
 }
 
 .project-hero h1 {
@@ -333,28 +332,13 @@ summary:focus-visible {
   animation: hero-enter 860ms 120ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
-.hero-art-index,
-.hero-art-note {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  color: var(--muted);
-  font-family: var(--mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.09em;
-}
-
-.hero-art-index span {
-  color: #74839d;
-}
-
 .hero-visual {
   position: relative;
   display: grid;
   min-height: 400px;
   place-items: center;
   overflow: hidden;
-  margin-block: 0.8rem;
+  margin-block: 0;
   border: 1px solid rgb(66 86 117 / 65%);
   border-radius: 1.7rem;
   background:
@@ -421,21 +405,6 @@ summary:focus-visible {
   height: 0.35rem;
 }
 
-.hero-art-note {
-  justify-content: flex-end;
-  gap: 0.8rem;
-}
-
-.hero-art-note span {
-  color: var(--accent);
-}
-
-.hero-art-note i {
-  width: 2rem;
-  height: 1px;
-  background: var(--line-strong);
-}
-
 .scroll-cue {
   position: absolute;
   bottom: 2rem;
@@ -457,7 +426,7 @@ summary:focus-visible {
 }
 
 .section {
-  padding-block: clamp(5.5rem, 9vw, 8.5rem);
+  padding-block: clamp(3.5rem, 5vw, 5rem);
   border-top: 1px solid var(--line);
 }
 
@@ -466,7 +435,7 @@ summary:focus-visible {
   align-items: end;
   justify-content: space-between;
   gap: 2.5rem;
-  margin-bottom: 3.2rem;
+  margin-bottom: 2rem;
 }
 
 .section-heading h2,
@@ -479,14 +448,6 @@ summary:focus-visible {
   font-weight: 520;
   letter-spacing: -0.075em;
   line-height: 1.06;
-}
-
-.section-intro {
-  max-width: 440px;
-  margin: 0 0 0.2rem;
-  color: var(--secondary);
-  font-size: 0.96rem;
-  line-height: 1.8;
 }
 
 .work-section {
@@ -545,7 +506,7 @@ summary:focus-visible {
 
 .project-art {
   display: grid;
-  min-height: 210px;
+  min-height: 190px;
   place-items: center;
   overflow: hidden;
   margin-block: 1.35rem 0.6rem;
@@ -555,7 +516,7 @@ summary:focus-visible {
 }
 
 .work-card-featured .project-art {
-  min-height: 245px;
+  min-height: 215px;
 }
 
 .project-art svg {
@@ -659,49 +620,22 @@ summary:focus-visible {
   transform: translate(2px, -2px);
 }
 
-.work-more {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-top: 1.8rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--line);
-  color: var(--muted);
-  font-size: 0.78rem;
-}
-
 .about-section {
   background: linear-gradient(120deg, rgb(21 32 51 / 42%), transparent 70%);
 }
 
 .about-layout {
   display: grid;
-  grid-template-columns: minmax(180px, 0.65fr) minmax(0, 1.35fr);
-  gap: clamp(3rem, 9vw, 9rem);
+  grid-template-columns: minmax(150px, 0.45fr) minmax(0, 1.55fr);
+  align-items: start;
+  gap: clamp(2rem, 6vw, 6rem);
 }
 
 .about-aside {
   display: flex;
-  min-height: 250px;
+  min-height: 0;
   flex-direction: column;
   align-items: flex-start;
-}
-
-.about-mark {
-  margin-top: 3.5rem;
-  color: #e2e8f7;
-  font-family: var(--display);
-  font-size: clamp(4.5rem, 8vw, 7rem);
-  font-weight: 650;
-  letter-spacing: -0.12em;
-  line-height: 0.8;
-}
-
-.about-aside .mono-label {
-  margin-top: 1.2rem;
-  color: var(--muted);
-  font-size: 0.6rem;
 }
 
 .about-copy h2 {
@@ -713,14 +647,15 @@ summary:focus-visible {
 .about-copy p {
   max-width: 720px;
   color: var(--secondary);
-  font-size: 1rem;
-  line-height: 1.9;
+  margin: 0.65rem 0 0;
+  font-size: 0.96rem;
+  line-height: 1.7;
 }
 
 .contact-section {
   position: relative;
   overflow: hidden;
-  padding-block: clamp(5rem, 9vw, 8rem);
+  padding-block: clamp(3.5rem, 5vw, 5rem);
   border-top: 1px solid var(--line);
   background: radial-gradient(ellipse at 88% 55%, rgb(52 74 126 / 28%), transparent 42%), #101827;
 }
@@ -730,7 +665,7 @@ summary:focus-visible {
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(260px, 0.7fr);
   align-items: end;
-  gap: 3rem;
+  gap: 2rem;
 }
 
 .contact-links {
@@ -740,23 +675,12 @@ summary:focus-visible {
 }
 
 .contact-inner h2 {
-  margin: 1rem 0 0;
+  margin: 0.65rem 0 0;
   font-family: var(--display);
   font-size: clamp(2.9rem, 6vw, 5.6rem);
   font-weight: 540;
   letter-spacing: -0.08em;
   line-height: 1.02;
-}
-
-.contact-index {
-  position: absolute;
-  right: 0;
-  bottom: -3.2rem;
-  color: rgb(154 176 255 / 12%);
-  font-family: var(--mono);
-  font-size: clamp(2.2rem, 6vw, 5rem);
-  letter-spacing: 0.1em;
-  pointer-events: none;
 }
 
 .site-footer {
@@ -1213,7 +1137,7 @@ summary:focus-visible {
 
   .hero-section {
     min-height: auto;
-    padding-block: 4.5rem 5rem;
+    padding-block: 3rem 3.5rem;
   }
 
   .hero-art-wrap {
@@ -1221,7 +1145,7 @@ summary:focus-visible {
   }
 
   .hero-visual {
-    min-height: 390px;
+    min-height: 330px;
   }
 
   .scroll-cue {
@@ -1229,17 +1153,13 @@ summary:focus-visible {
   }
 
   .section {
-    padding-block: 5rem;
+    padding-block: 3.5rem;
   }
 
   .section-heading {
     display: grid;
-    gap: 1rem;
-    margin-bottom: 2.3rem;
-  }
-
-  .section-intro {
-    max-width: 600px;
+    gap: 0.6rem;
+    margin-bottom: 1.6rem;
   }
 
   .work-grid {
@@ -1248,20 +1168,12 @@ summary:focus-visible {
 
   .work-card-featured .project-art,
   .project-art {
-    min-height: 230px;
+    min-height: 200px;
   }
 
   .about-layout {
     grid-template-columns: 1fr;
-    gap: 2.5rem;
-  }
-
-  .about-aside {
-    min-height: 0;
-  }
-
-  .about-mark {
-    margin-top: 2rem;
+    gap: 1.2rem;
   }
 
   .about-copy h2 {
@@ -1270,12 +1182,7 @@ summary:focus-visible {
 
   .contact-inner {
     grid-template-columns: 1fr;
-    gap: 2.2rem;
-  }
-
-  .contact-index {
-    right: 0;
-    bottom: -2.7rem;
+    gap: 1.4rem;
   }
 
   .project-hero-grid {
@@ -1327,17 +1234,12 @@ summary:focus-visible {
   }
 
   .hero-section {
-    padding-top: 4.5rem;
+    padding-top: 3rem;
   }
 
   .hero-visual {
-    min-height: 310px;
+    min-height: 280px;
     border-radius: 1.1rem;
-  }
-
-  .hero-art-index,
-  .hero-art-note {
-    font-size: 0.55rem;
   }
 
   .section-heading h2,
@@ -1356,11 +1258,6 @@ summary:focus-visible {
 
   .work-card-bottom {
     padding-inline: 1.15rem;
-  }
-
-  .work-more {
-    align-items: flex-start;
-    flex-direction: column;
   }
 
   .contact-inner h2 {
