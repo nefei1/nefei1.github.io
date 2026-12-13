@@ -67,6 +67,10 @@ jobs:
           package-manager-cache: false
       - name: Install dependencies
         run: npm ci --no-audit --no-fund
+      - name: Diagnose Prettier output
+        run: |
+          npx prettier tests/e2e/site.spec.ts > "$RUNNER_TEMP/formatted-site.spec.ts"
+          diff -u tests/e2e/site.spec.ts "$RUNNER_TEMP/formatted-site.spec.ts" || true
       - name: Check formatting
         run: npm run format:check
       - name: Lint TypeScript and configuration
