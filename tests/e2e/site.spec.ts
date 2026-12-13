@@ -29,6 +29,7 @@ test("homepage shows the updated content and contact links", async ({ page }) =>
   expect(person.sameAs).toContain("https://github.com/nefei1");
   expect(person.sameAs).toContain("https://t.me/Kepptix");
 });
+
 test("primary navigation reaches every homepage section", async ({ page }) => {
   await page.goto("/");
   for (const section of ["work", "about", "contact"]) {
