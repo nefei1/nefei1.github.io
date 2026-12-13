@@ -1628,9 +1628,24 @@ summary:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .hero-copy,
+  .hero-art-wrap,
+  .work-card,
+  .stack-group,
+  .about-copy,
+  .contact-action,
   ::view-transition-old(root),
   ::view-transition-new(root) {
-    animation-duration: 0.01ms !important;
+    animation: none !important;
+  }
+
+  .hero-copy,
+  .hero-art-wrap,
+  .work-card,
+  .stack-group,
+  .about-copy,
+  .contact-action {
+    animation: none !important;
   }
 
   *,

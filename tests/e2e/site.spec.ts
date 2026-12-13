@@ -63,6 +63,10 @@ test("mobile navigation is keyboard and touch discoverable", async ({ page, isMo
     await expect(menu).toHaveAttribute("open", "");
     await expect(menu.getByRole("link", { name: "Work" })).toBeVisible();
     await expect(menu.getByRole("link", { name: "Stack" })).toBeVisible();
+    await page.keyboard.press("Enter");
+    await expect(menu).not.toHaveAttribute("open", "");
+    await menu.locator("summary").click();
+    await expect(menu.getByRole("link", { name: "Contact" })).toBeVisible();
   } else {
     await expect(page.getByRole("navigation", { name: "Primary navigation" })).toBeVisible();
   }
@@ -177,4 +181,14 @@ test("the content remains available when JavaScript is disabled", async ({ brows
   await page.goto("/work/whoami/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Who am I?");
   await context.close();
+});
+
+test("reduced-motion preference keeps content visible without entrance animation", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await expect(page.locator(".hero-visual")).toBeVisible();
+  const animationName = await page.locator(".hero-copy").evaluate((element) =>
+    getComputedStyle(element).animationName,
+  );
+  expect(animationName).toBe("none");
 });
