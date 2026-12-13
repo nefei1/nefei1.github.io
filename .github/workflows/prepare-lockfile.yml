@@ -25,6 +25,9 @@ jobs:
           npm install --no-audit --no-fund
           node --input-type=module -e "import sharp from 'sharp'; console.log('sharp runtime:', sharp.versions.sharp)"
           npm run format
+          echo "FORMATTED_CI_WORKFLOW_BEGIN"
+          cat .github/workflows/ci-cd.yml
+          echo "FORMATTED_CI_WORKFLOW_END"
       - name: Commit generated lockfile and formatted source
         run: |
           git config user.name "github-actions[bot]"
