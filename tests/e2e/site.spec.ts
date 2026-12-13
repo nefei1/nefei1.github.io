@@ -23,12 +23,8 @@ test("homepage uses the compact editorial structure and exact metadata", async (
   await expect(
     entries.nth(1).getByRole("img", { name: "Who am I? multiplayer game showcase" }),
   ).toBeVisible();
-  await expect(entries.nth(0).locator("figcaption")).toContainText(
-    "implementation status varies",
-  );
-  await expect(entries.nth(1).locator("figcaption")).toContainText(
-    "not a live Telegram session",
-  );
+  await expect(entries.nth(0).locator("figcaption")).toContainText("implementation status varies");
+  await expect(entries.nth(1).locator("figcaption")).toContainText("not a live Telegram session");
   await expect(page.locator("#work .project-technologies li").first()).toBeVisible();
 
   await expect(entries.nth(0).getByRole("link", { name: "Case study" })).toHaveAttribute(
