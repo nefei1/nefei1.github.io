@@ -10,11 +10,24 @@ interface Props {
   featured?: boolean;
   repositoryUrl: string;
 }
-const { slug, title, category, summary, technologies, featured = false, repositoryUrl } = Astro.props;
+const {
+  slug,
+  title,
+  category,
+  summary,
+  technologies,
+  featured = false,
+  repositoryUrl,
+} = Astro.props;
 const kind = slug === "shinu-os" ? "shinu" : "whoami";
 ---
+
 <article class:list={["work-card", { "work-card-featured": featured }]}>
-  <a class="work-card-main" href={"/work/" + slug + "/"} aria-label={"Read the " + title + " case study"}>
+  <a
+    class="work-card-main"
+    href={"/work/" + slug + "/"}
+    aria-label={"Read the " + title + " case study"}
+  >
     <div class="work-card-topline">
       <span class="eyebrow">{category}</span>
       <span class="work-card-number">{featured ? "01" : "02"} / 02</span>
@@ -29,7 +42,7 @@ const kind = slug === "shinu-os" ? "shinu" : "whoami";
     </div>
   </a>
   <div class="work-card-bottom">
-    <span class="card-status"><span class="status-dot" /> Case study</span>
+    <span class="card-status"><span class="status-dot"></span> Case study</span>
     <a class="text-link" href={repositoryUrl} target="_blank" rel="noopener noreferrer">
       Source code <span aria-hidden="true">↗</span>
     </a>

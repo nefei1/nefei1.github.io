@@ -20,6 +20,7 @@ const {
 const canonical = absoluteUrl(Astro.url.pathname);
 const socialImage = absoluteUrl(image);
 ---
+
 <!doctype html>
 <html lang="en">
   <head>
@@ -44,14 +45,17 @@ const socialImage = absoluteUrl(image);
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={socialImage} />
     <title>{title}</title>
-    <script type="application/ld+json" set:html={JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "Person",
-      name: "Kepp",
-      url: site.url,
-      sameAs: [site.github],
-      knowsAbout: ["Python", "Rust", "Systems programming", "Backend development"],
-    })} />
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "Person",
+        name: "Kepp",
+        url: site.url,
+        sameAs: [site.github],
+        knowsAbout: ["Python", "Rust", "Systems programming", "Backend development"],
+      })}
+    />
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>

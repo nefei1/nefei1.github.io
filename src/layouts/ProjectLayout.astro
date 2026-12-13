@@ -20,6 +20,7 @@ const { project, previous, next } = Astro.props;
 const { data } = project;
 const socialImage = data.title === "Shinu OS" ? "/og/shinu-os.png" : "/og/whoami.png";
 ---
+
 <SiteLayout
   title={data.title + " — Kepp"}
   description={data.description}
@@ -34,8 +35,13 @@ const socialImage = data.title === "Shinu OS" ? "/og/shinu-os.png" : "/og/whoami
           <p class="eyebrow">{data.category}</p>
           <h1>{data.title}</h1>
           <p class="project-summary">{data.summary}</p>
-          <div class="project-status"><span class="status-dot" /> {data.statusLabel}</div>
-          <a class="button button-primary repository-button" href={data.repositoryUrl} target="_blank" rel="noopener noreferrer">
+          <div class="project-status"><span class="status-dot"></span> {data.statusLabel}</div>
+          <a
+            class="button button-primary repository-button"
+            href={data.repositoryUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             View repository <span aria-hidden="true">↗</span>
           </a>
         </div>
@@ -56,7 +62,7 @@ const socialImage = data.title === "Shinu OS" ? "/og/shinu-os.png" : "/og/whoami
         <a href="#technologies">Technologies</a>
         <a href="#project-links">Project links</a>
         <div class="case-sidebar-note">
-          <span class="status-dot" />
+          <span class="status-dot"></span>
           <span>Living project<br />Details may evolve.</span>
         </div>
       </aside>
@@ -72,19 +78,29 @@ const socialImage = data.title === "Shinu OS" ? "/og/shinu-os.png" : "/og/whoami
           <p class="eyebrow">Technology map</p>
           <h2>What it's built with.</h2>
           <div class="technology-roles">
-            {data.technologies.map((technology) => (
-              <div class="technology-role">
-                <strong>{technology.name}</strong>
-                <span>{technology.role}</span>
-              </div>
-            ))}
+            {
+              data.technologies.map((technology) => (
+                <div class="technology-role">
+                  <strong>{technology.name}</strong>
+                  <span>{technology.role}</span>
+                </div>
+              ))
+            }
           </div>
         </section>
         <section class="project-links" id="project-links">
           <p class="eyebrow">Explore further</p>
           <h2>Read the source.</h2>
-          <p>The repository is the source of truth for current implementation details, setup, and project progress.</p>
-          <a class="button button-primary" href={data.repositoryUrl} target="_blank" rel="noopener noreferrer">
+          <p>
+            The repository is the source of truth for current implementation details, setup, and
+            project progress.
+          </p>
+          <a
+            class="button button-primary"
+            href={data.repositoryUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             Open GitHub repository <span aria-hidden="true">↗</span>
           </a>
         </section>
@@ -92,18 +108,26 @@ const socialImage = data.title === "Shinu OS" ? "/og/shinu-os.png" : "/og/whoami
     </article>
 
     <nav class="project-pagination shell" aria-label="Project navigation">
-      {previous ? (
-        <a href={"/work/" + previous.data.slug + "/"} class="pagination-link">
-          <span class="mono-label">← PREVIOUS PROJECT</span>
-          <strong>{previous.data.title}</strong>
-        </a>
-      ) : <span />}
-      {next ? (
-        <a href={"/work/" + next.data.slug + "/"} class="pagination-link pagination-next">
-          <span class="mono-label">NEXT PROJECT →</span>
-          <strong>{next.data.title}</strong>
-        </a>
-      ) : <span />}
+      {
+        previous ? (
+          <a href={"/work/" + previous.data.slug + "/"} class="pagination-link">
+            <span class="mono-label">← PREVIOUS PROJECT</span>
+            <strong>{previous.data.title}</strong>
+          </a>
+        ) : (
+          <span />
+        )
+      }
+      {
+        next ? (
+          <a href={"/work/" + next.data.slug + "/"} class="pagination-link pagination-next">
+            <span class="mono-label">NEXT PROJECT →</span>
+            <strong>{next.data.title}</strong>
+          </a>
+        ) : (
+          <span />
+        )
+      }
     </nav>
   </main>
 </SiteLayout>

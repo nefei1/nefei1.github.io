@@ -59,8 +59,7 @@ body {
   min-width: 320px;
   margin: 0;
   background:
-    radial-gradient(ellipse at 74% -10%, rgb(44 65 111 / 22%), transparent 42%),
-    var(--page);
+    radial-gradient(ellipse at 74% -10%, rgb(44 65 111 / 22%), transparent 42%), var(--page);
   color: var(--text);
 }
 
@@ -598,9 +597,7 @@ summary:focus-visible {
   margin-block: 1.35rem 0.6rem;
   border: 1px solid rgb(66 86 117 / 35%);
   border-radius: 0.9rem;
-  background:
-    radial-gradient(ellipse at center, rgb(49 70 115 / 35%), transparent 68%),
-    #111a29;
+  background: radial-gradient(ellipse at center, rgb(49 70 115 / 35%), transparent 68%), #111a29;
 }
 
 .work-card-featured .project-art {
@@ -615,9 +612,7 @@ summary:focus-visible {
 }
 
 .project-art-whoami {
-  background:
-    radial-gradient(ellipse at center, rgb(56 73 115 / 26%), transparent 70%),
-    #121a28;
+  background: radial-gradient(ellipse at center, rgb(56 73 115 / 26%), transparent 70%), #121a28;
 }
 
 .work-card-copy h3 {
@@ -842,9 +837,7 @@ summary:focus-visible {
   overflow: hidden;
   padding-block: clamp(5rem, 9vw, 8rem);
   border-top: 1px solid var(--line);
-  background:
-    radial-gradient(ellipse at 88% 55%, rgb(52 74 126 / 28%), transparent 42%),
-    #101827;
+  background: radial-gradient(ellipse at 88% 55%, rgb(52 74 126 / 28%), transparent 42%), #101827;
 }
 
 .contact-inner {

@@ -29,7 +29,7 @@ console.log(
   "Compressed JavaScript budget: " +
     (totalBytes / 1024).toFixed(1) +
     " KiB / " +
-    (limit / 1024) +
+    limit / 1024 +
     " KiB across " +
     assets.length +
     " generated assets",

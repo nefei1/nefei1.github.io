@@ -26,8 +26,9 @@ const cards = [
 
 function socialCard(card) {
   const titleMarkup = card.title
-    .map((line, index) =>
-      '<text x="66" y="' + (250 + index * 76) + '" class="title">' + line + "</text>",
+    .map(
+      (line, index) =>
+        '<text x="66" y="' + (250 + index * 76) + '" class="title">' + line + "</text>",
     )
     .join("");
   const subtitleY = card.title.length > 1 ? 430 : 355;
@@ -73,7 +74,8 @@ for (const card of cards) {
     .toFile(path.join(output, "og", card.file));
 }
 
-const touchIcon = '<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180"><rect width="180" height="180" rx="42" fill="#141c2a"/><path d="M45 37h24v48l39-48h31L99 89l43 54h-31L69 98v45H45z" fill="#eef2fa"/><circle cx="145" cy="145" r="10" fill="#9ab0ff"/></svg>';
+const touchIcon =
+  '<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180"><rect width="180" height="180" rx="42" fill="#141c2a"/><path d="M45 37h24v48l39-48h31L99 89l43 54h-31L69 98v45H45z" fill="#eef2fa"/><circle cx="145" cy="145" r="10" fill="#9ab0ff"/></svg>';
 
 await sharp(Buffer.from(touchIcon))
   .png({ compressionLevel: 9 })

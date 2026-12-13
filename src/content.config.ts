@@ -14,7 +14,10 @@ const projects = defineCollection({
     category: z.string().min(1),
     order: z.number().int().positive(),
     featured: z.boolean(),
-    repositoryUrl: z.string().url().refine((value) => new URL(value).hostname === "github.com"),
+    repositoryUrl: z
+      .string()
+      .url()
+      .refine((value) => new URL(value).hostname === "github.com"),
     statusLabel: z.enum(["Experimental · active development", "Open-source application"]),
     technologies: z.array(
       z.object({

@@ -65,9 +65,15 @@ export default function HeroVisual() {
           <circle cx="92" cy="278" r="3" />
         </g>
         <g className="hero-labels">
-          <text x="20" y="34">APPLICATION</text>
-          <text x="250" y="314">FOUNDATION</text>
-          <text x="22" y="318">01 — 03</text>
+          <text x="20" y="34">
+            APPLICATION
+          </text>
+          <text x="250" y="314">
+            FOUNDATION
+          </text>
+          <text x="22" y="318">
+            01 — 03
+          </text>
         </g>
       </svg>
       <div className="visual-caption">

@@ -22,14 +22,14 @@ Target URL: [https://nefei1.github.io/](https://nefei1.github.io/) — published
 
 ## Local development
 
-~~~bash
+```bash
 npm ci
 npm run dev
-~~~
+```
 
 ## Quality checks
 
-~~~bash
+```bash
 npm run format:check
 npm run lint
 npm run check
@@ -37,7 +37,7 @@ npm run build
 npx playwright install --with-deps chromium firefox webkit
 npm test
 npm run lighthouse
-~~~
+```
 
 The browser and Lighthouse suites run against the built static output, not Astro's development server. Lighthouse reports are written to .lighthouseci/ and are not uploaded to a public report service.
 

@@ -10,19 +10,29 @@ const projects = (await getCollection("projects"))
   .filter((project) => project.data.featured)
   .sort((a, b) => a.data.order - b.data.order);
 ---
+
 <SiteLayout title={site.title} description={site.description}>
   <main id="main-content">
     <section class="hero-section shell">
       <div class="hero-copy">
-        <p class="eyebrow hero-eyebrow"><span class="status-dot" /> Software developer · Python / systems</p>
+        <p class="eyebrow hero-eyebrow">
+          <span class="status-dot"></span> Software developer · Python / systems
+        </p>
         <h1>Turning ideas<br />into <span>working software.</span></h1>
         <p class="hero-lead">
           I build Python applications and explore low-level systems programming with Rust — from
           user-facing interactions to the foundations underneath.
         </p>
         <div class="hero-actions">
-          <a class="button button-primary" href="#work">Explore selected work <span aria-hidden="true">↓</span></a>
-          <a class="button button-quiet" href="https://github.com/nefei1" target="_blank" rel="noopener noreferrer">
+          <a class="button button-primary" href="#work"
+            >Explore selected work <span aria-hidden="true">↓</span></a
+          >
+          <a
+            class="button button-quiet"
+            href="https://github.com/nefei1"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             GitHub profile <span aria-hidden="true">↗</span>
           </a>
         </div>
@@ -36,7 +46,9 @@ const projects = (await getCollection("projects"))
         <HeroVisual client:visible />
         <div class="hero-art-note"><span>01</span> APPLICATION <i></i> <span>02</span> SYSTEM</div>
       </div>
-      <a class="scroll-cue" href="#work" aria-label="Scroll to selected work"><span></span> Scroll to explore</a>
+      <a class="scroll-cue" href="#work" aria-label="Scroll to selected work"
+        ><span></span> Scroll to explore</a
+      >
     </section>
 
     <section class="section work-section" id="work">
@@ -52,21 +64,28 @@ const projects = (await getCollection("projects"))
           </p>
         </div>
         <div class="work-grid">
-          {projects.map((project, index) => (
-            <ProjectCard
-              slug={project.data.slug}
-              title={project.data.title}
-              category={project.data.category}
-              summary={project.data.summary}
-              technologies={project.data.technologies}
-              repositoryUrl={project.data.repositoryUrl}
-              featured={index === 0}
-            />
-          ))}
+          {
+            projects.map((project, index) => (
+              <ProjectCard
+                slug={project.data.slug}
+                title={project.data.title}
+                category={project.data.category}
+                summary={project.data.summary}
+                technologies={project.data.technologies}
+                repositoryUrl={project.data.repositoryUrl}
+                featured={index === 0}
+              />
+            ))
+          }
         </div>
         <div class="work-more">
           <span>Source, decisions, and implementation details.</span>
-          <a class="text-link" href="https://github.com/nefei1" target="_blank" rel="noopener noreferrer">
+          <a
+            class="text-link"
+            href="https://github.com/nefei1"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             More on GitHub <span aria-hidden="true">↗</span>
           </a>
         </div>
@@ -92,7 +111,12 @@ const projects = (await getCollection("projects"))
             Rust. The common thread is a preference for clear architecture, deliberate trade-offs,
             and details that make software dependable.
           </p>
-          <a class="text-link" href="https://github.com/nefei1" target="_blank" rel="noopener noreferrer">
+          <a
+            class="text-link"
+            href="https://github.com/nefei1"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             Follow the work on GitHub <span aria-hidden="true">↗</span>
           </a>
         </div>
@@ -122,8 +146,16 @@ const projects = (await getCollection("projects"))
           <h2>Have an interesting<br /><span>problem to solve?</span></h2>
         </div>
         <div class="contact-action">
-          <p>For a conversation about software or the projects above, GitHub is the public place to reach me.</p>
-          <a class="button button-primary" href="https://github.com/nefei1" target="_blank" rel="noopener noreferrer">
+          <p>
+            For a conversation about software or the projects above, GitHub is the public place to
+            reach me.
+          </p>
+          <a
+            class="button button-primary"
+            href="https://github.com/nefei1"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             Find me on GitHub <span aria-hidden="true">↗</span>
           </a>
         </div>

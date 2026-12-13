@@ -24,6 +24,7 @@ const previous = allProjects[currentIndex - 1];
 const next = allProjects[currentIndex + 1];
 const artworkKind = project.data.slug === "shinu-os" ? "shinu" : "whoami";
 ---
+
 <ProjectLayout project={project} previous={previous} next={next}>
   <Fragment slot="artwork">
     <ProjectArtwork kind={artworkKind} />

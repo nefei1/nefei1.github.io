@@ -105,7 +105,12 @@ test("social metadata and generated raster assets are present", async ({ page })
     "content",
     "https://nefei1.github.io/og/portfolio.png",
   );
-  for (const asset of ["/og/portfolio.png", "/og/shinu-os.png", "/og/whoami.png", "/apple-touch-icon.png"]) {
+  for (const asset of [
+    "/og/portfolio.png",
+    "/og/shinu-os.png",
+    "/og/whoami.png",
+    "/apple-touch-icon.png",
+  ]) {
     const response = await page.request.get(asset);
     expect(response.ok(), asset).toBeTruthy();
     expect(response.headers()["content-type"]).toContain("image/png");
@@ -116,10 +121,16 @@ test("custom 404 page provides a route home", async ({ page }) => {
   const response = await page.goto("/not-a-real-route/");
   expect(response?.status()).toBe(404);
   await expect(page.getByRole("heading", { level: 1 })).toContainText("This path doesn't");
-  await expect(page.getByRole("link", { name: /Return to the homepage/ })).toHaveAttribute("href", "/");
+  await expect(page.getByRole("link", { name: /Return to the homepage/ })).toHaveAttribute(
+    "href",
+    "/",
+  );
 });
 
-test("home and case-study pages have no serious or critical axe violations", async ({ page, browserName }) => {
+test("home and case-study pages have no serious or critical axe violations", async ({
+  page,
+  browserName,
+}) => {
   test.skip(browserName !== "chromium");
   for (const route of ["/", "/work/shinu-os/", "/work/whoami/"]) {
     await page.goto(route);
@@ -133,7 +144,9 @@ test("home and case-study pages have no serious or critical axe violations", asy
   }
 });
 
-test("the built pages load without runtime errors or missing first-party assets", async ({ page }) => {
+test("the built pages load without runtime errors or missing first-party assets", async ({
+  page,
+}) => {
   const pageErrors: string[] = [];
   const failedAssets: string[] = [];
   page.on("pageerror", (error) => pageErrors.push(error.message));
