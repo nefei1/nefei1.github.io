@@ -1156,6 +1156,11 @@ summary:focus-visible {
   background: linear-gradient(145deg, #131d2d, #0e1520);
 }
 
+.architecture-figure:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
 .architecture-figure svg {
   display: block;
   width: 100%;

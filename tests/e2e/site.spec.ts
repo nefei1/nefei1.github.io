@@ -92,6 +92,9 @@ test("case-study layouts remain readable at every required viewport width", asyn
       await page.goto(route);
       await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
       await expect(page.locator(".project-hero-art")).toBeVisible();
+      const diagram = page.locator(".architecture-figure");
+      await diagram.focus();
+      await expect(diagram).toBeFocused();
       const documentWidth = await page.evaluate(() => document.documentElement.scrollWidth);
       expect(documentWidth, route + " overflow at " + width + "px").toBeLessThanOrEqual(width);
     }
