@@ -6,6 +6,7 @@ on:
 
 permissions:
   contents: write
+  workflows: write
 
 jobs:
   prepare:
@@ -23,6 +24,7 @@ jobs:
       - name: Resolve dependencies and format source
         run: |
           npm install --no-audit --no-fund
+          node --input-type=module -e "import sharp from 'sharp'; console.log('sharp runtime:', sharp.versions.sharp)"
           npm run format
       - name: Commit generated lockfile and formatting
         run: |
