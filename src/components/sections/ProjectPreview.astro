@@ -1,0 +1,299 @@
+---
+interface Props {
+  kind: "shinu" | "whoami";
+}
+
+const { kind } = Astro.props;
+---
+
+{kind === "shinu" ? (
+  <figure class="project-preview project-preview-shinu" data-preview="shinu">
+    <svg
+      viewBox="0 0 800 500"
+      role="img"
+      aria-labelledby="shinu-showcase-title shinu-showcase-description"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <title id="shinu-showcase-title">Shinu OS systems showcase</title>
+      <desc id="shinu-showcase-description">
+        An abstract layered kernel structure connected to boot, virtual memory and processes,
+        storage, and userland modules. The illustration describes project areas, not completion
+        status.
+      </desc>
+      <defs>
+        <linearGradient id="shinu-showcase-background" x1="0" y1="0" x2="1" y2="1">
+          <stop stop-color="#17243a" />
+          <stop offset="1" stop-color="#0b111c" />
+        </linearGradient>
+        <linearGradient id="shinu-showcase-core-top" x1="0" y1="0" x2="1" y2="1">
+          <stop stop-color="#718bd0" />
+          <stop offset="0.55" stop-color="#354c79" />
+          <stop offset="1" stop-color="#253959" />
+        </linearGradient>
+        <linearGradient id="shinu-showcase-core-left" x1="0" y1="0" x2="0.9" y2="1">
+          <stop stop-color="#263d62" />
+          <stop offset="1" stop-color="#142238" />
+        </linearGradient>
+        <linearGradient id="shinu-showcase-core-right" x1="0" y1="0" x2="1" y2="1">
+          <stop stop-color="#30496f" />
+          <stop offset="1" stop-color="#172942" />
+        </linearGradient>
+        <radialGradient id="shinu-showcase-glow">
+          <stop stop-color="#6e8fe2" stop-opacity=".34" />
+          <stop offset="1" stop-color="#6e8fe2" stop-opacity="0" />
+        </radialGradient>
+        <pattern id="shinu-showcase-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+          <path d="M32 0H0V32" fill="none" stroke="#7186ad" stroke-opacity=".09" />
+        </pattern>
+        <filter id="shinu-showcase-shadow" x="-30%" y="-30%" width="160%" height="170%">
+          <feGaussianBlur stdDeviation="13" />
+        </filter>
+      </defs>
+
+      <rect width="800" height="500" fill="url(#shinu-showcase-background)" />
+      <rect width="800" height="500" fill="url(#shinu-showcase-grid)" />
+      <ellipse cx="400" cy="250" rx="250" ry="210" fill="url(#shinu-showcase-glow)" />
+      <ellipse
+        cx="400"
+        cy="251"
+        rx="168"
+        ry="164"
+        fill="none"
+        stroke="#8ba4e6"
+        stroke-opacity=".15"
+        stroke-dasharray="3 9"
+      />
+      <ellipse
+        cx="400"
+        cy="251"
+        rx="213"
+        ry="205"
+        fill="none"
+        stroke="#8ba4e6"
+        stroke-opacity=".1"
+      />
+
+      <g fill="none" stroke="#8fa8e7" stroke-width="1.7" stroke-opacity=".55">
+        <path d="M258 117 325 177 350 194" />
+        <path d="M542 117 475 177 450 194" />
+        <path d="M258 382 325 324 350 307" />
+        <path d="M542 382 475 324 450 307" />
+      </g>
+      <g fill="#b9c9ff">
+        <circle cx="258" cy="117" r="4" />
+        <circle cx="542" cy="117" r="4" />
+        <circle cx="258" cy="382" r="4" />
+        <circle cx="542" cy="382" r="4" />
+      </g>
+
+      <ellipse
+        cx="400"
+        cy="382"
+        rx="130"
+        ry="28"
+        fill="#02060d"
+        fill-opacity=".72"
+        filter="url(#shinu-showcase-shadow)"
+      />
+      <g stroke="#9ab0ff" stroke-opacity=".78" stroke-width="1.5">
+        <path d="m400 145 116 61-116 61-116-61z" fill="url(#shinu-showcase-core-top)" />
+        <path d="M284 206 400 267v113l-116-61z" fill="url(#shinu-showcase-core-left)" />
+        <path d="M516 206 400 267v113l116-61z" fill="url(#shinu-showcase-core-right)" />
+      </g>
+      <g fill="none" stroke="#c7d4ff" stroke-opacity=".38">
+        <path d="m400 145 0 122M284 206l116 61 116-61" />
+        <path d="m315 222 85 45 85-45M315 284l85 45 85-45" />
+      </g>
+      <path d="m400 187 42 22-42 22-42-22z" fill="#192b47" stroke="#c5d2ff" stroke-width="1.5" />
+      <path d="M358 209v29l42 22v-29z" fill="#182943" stroke="#91a8e7" stroke-opacity=".8" />
+      <path d="M442 209v29l-42 22v-29z" fill="#253b60" stroke="#91a8e7" stroke-opacity=".8" />
+      <circle cx="400" cy="210" r="7" fill="#dbe4ff" />
+      <path d="M400 197v-18" stroke="#dbe4ff" stroke-width="1.5" />
+      <circle cx="400" cy="175" r="3" fill="#dbe4ff" />
+      <text
+        x="400"
+        y="298"
+        fill="#eef2ff"
+        font-family="Inter, sans-serif"
+        font-size="17"
+        font-weight="650"
+        letter-spacing="2"
+        text-anchor="middle"
+      >
+        KERNEL
+      </text>
+      <text
+        x="400"
+        y="320"
+        fill="#b9c8e8"
+        font-family="JetBrains Mono, monospace"
+        font-size="9"
+        letter-spacing="1.2"
+        text-anchor="middle"
+      >
+        FREESTANDING RUST
+      </text>
+
+      <g>
+        <rect x="58" y="72" width="200" height="90" rx="12" fill="#101a2a" fill-opacity=".94" stroke="#526a99" />
+        <path d="M78 104h24v24H78z" fill="#233a60" stroke="#8ea8e8" />
+        <path d="M84 110h12m-12 6h12m-12 6h8" stroke="#d6e0ff" stroke-linecap="round" />
+        <text x="116" y="111" fill="#dbe4ff" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1.5">BOOT</text>
+        <text x="116" y="132" fill="#91a1bd" font-family="Inter, sans-serif" font-size="11">Limine · UEFI</text>
+      </g>
+      <g>
+        <rect x="542" y="72" width="200" height="90" rx="12" fill="#101a2a" fill-opacity=".94" stroke="#526a99" />
+        <path d="M562 104h24v24h-24z" fill="#233a60" stroke="#8ea8e8" />
+        <path d="M567 110h14m-14 6h14m-14 6h14" stroke="#d6e0ff" stroke-linecap="round" />
+        <text x="600" y="111" fill="#dbe4ff" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.1">MEMORY / PROCESSES</text>
+        <text x="600" y="132" fill="#91a1bd" font-family="Inter, sans-serif" font-size="11">Address spaces · ELF64</text>
+      </g>
+      <g>
+        <rect x="58" y="338" width="200" height="90" rx="12" fill="#101a2a" fill-opacity=".94" stroke="#526a99" />
+        <path d="M78 369h24v24H78z" fill="#233a60" stroke="#8ea8e8" />
+        <path d="M82 376h16m-16 5h16m-16 5h10" stroke="#d6e0ff" stroke-linecap="round" />
+        <text x="116" y="377" fill="#dbe4ff" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1.5">STORAGE</text>
+        <text x="116" y="398" fill="#91a1bd" font-family="Inter, sans-serif" font-size="10">VFS · Jidaifs / FAT32</text>
+      </g>
+      <g>
+        <rect x="542" y="338" width="200" height="90" rx="12" fill="#101a2a" fill-opacity=".94" stroke="#526a99" />
+        <path d="M562 369h24v24h-24z" fill="#233a60" stroke="#8ea8e8" />
+        <circle cx="574" cy="376" r="3" fill="#d6e0ff" />
+        <path d="M567 388c1-5 13-5 14 0" fill="none" stroke="#d6e0ff" stroke-linecap="round" />
+        <text x="600" y="377" fill="#dbe4ff" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1.5">USERLAND</text>
+        <text x="600" y="398" fill="#91a1bd" font-family="Inter, sans-serif" font-size="11">TTY · shell · programs</text>
+      </g>
+
+      <g fill="#8195bb" font-family="JetBrains Mono, monospace" font-size="9" letter-spacing="1.3">
+        <text x="60" y="40">SYSTEM / ARCHITECTURE</text>
+        <text x="740" y="40" text-anchor="end">SHINU OS</text>
+        <text x="60" y="468">X86-64</text>
+        <text x="740" y="468" text-anchor="end">CONCEPTUAL MODEL</text>
+      </g>
+      <path d="M60 448h680" stroke="#7186ad" stroke-opacity=".22" />
+    </svg>
+    <figcaption id="shinu-preview-caption">
+      Conceptual system map · implementation status varies.
+    </figcaption>
+  </figure>
+) : (
+  <figure class="project-preview project-preview-whoami" data-preview="whoami">
+    <svg
+      viewBox="0 0 800 500"
+      role="img"
+      aria-labelledby="whoami-showcase-title whoami-showcase-description"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <title id="whoami-showcase-title">Who am I? multiplayer game showcase</title>
+      <desc id="whoami-showcase-description">
+        An original game-session illustration with abstract participants in a lobby, a private role
+        state, and the Yes, No, and Doesn't matter question responses.
+      </desc>
+      <defs>
+        <linearGradient id="whoami-showcase-background" x1="0" y1="0" x2="1" y2="1">
+          <stop stop-color="#1b2538" />
+          <stop offset="1" stop-color="#101521" />
+        </linearGradient>
+        <linearGradient id="whoami-showcase-panel" x1="0" y1="0" x2="1" y2="1">
+          <stop stop-color="#202e46" />
+          <stop offset="1" stop-color="#151f31" />
+        </linearGradient>
+        <linearGradient id="whoami-showcase-role" x1="0" y1="0" x2="1" y2="1">
+          <stop stop-color="#d5aa73" />
+          <stop offset="1" stop-color="#8f674c" />
+        </linearGradient>
+        <radialGradient id="whoami-showcase-glow">
+          <stop stop-color="#d39a67" stop-opacity=".2" />
+          <stop offset="1" stop-color="#d39a67" stop-opacity="0" />
+        </radialGradient>
+        <pattern id="whoami-showcase-grid" width="34" height="34" patternUnits="userSpaceOnUse">
+          <path d="M34 0H0V34" fill="none" stroke="#8495b5" stroke-opacity=".07" />
+        </pattern>
+      </defs>
+
+      <rect width="800" height="500" fill="url(#whoami-showcase-background)" />
+      <rect width="800" height="500" fill="url(#whoami-showcase-grid)" />
+      <ellipse cx="552" cy="245" rx="250" ry="200" fill="url(#whoami-showcase-glow)" />
+
+      <rect x="42" y="36" width="716" height="428" rx="18" fill="#0d1421" fill-opacity=".82" stroke="#4a5874" />
+      <path d="M42 96h716" stroke="#485a78" stroke-opacity=".65" />
+      <circle cx="70" cy="66" r="5" fill="#9ab0ff" />
+      <circle cx="88" cy="66" r="5" fill="#d5aa73" fill-opacity=".8" />
+      <circle cx="106" cy="66" r="5" fill="#7c91b8" fill-opacity=".8" />
+      <text x="132" y="71" fill="#eef2fa" font-family="Inter, sans-serif" font-size="13" font-weight="600">WHO AM I?</text>
+      <text x="730" y="70" text-anchor="end" fill="#a9b6ce" font-family="JetBrains Mono, monospace" font-size="9" letter-spacing="1.2">GROUP SESSION</text>
+
+      <rect x="64" y="116" width="194" height="268" rx="13" fill="url(#whoami-showcase-panel)" stroke="#4c5d7d" />
+      <text x="86" y="147" fill="#dfe7f8" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1.5">LOBBY</text>
+      <text x="86" y="168" fill="#94a4bf" font-family="Inter, sans-serif" font-size="10">Players join the round</text>
+      <path d="M86 184h150" stroke="#52617b" stroke-opacity=".55" />
+
+      <g>
+        <circle cx="111" cy="218" r="17" fill="#33496c" stroke="#91a8e7" />
+        <circle cx="111" cy="214" r="5" fill="#dbe4ff" />
+        <path d="M101 229c2-9 18-9 20 0" fill="#9ab0ff" />
+        <rect x="145" y="210" width="74" height="5" rx="2.5" fill="#9caecb" fill-opacity=".85" />
+        <rect x="145" y="222" width="52" height="4" rx="2" fill="#6f809d" fill-opacity=".65" />
+      </g>
+      <g>
+        <circle cx="111" cy="273" r="17" fill="#3c465e" stroke="#bd9b7a" />
+        <circle cx="111" cy="269" r="5" fill="#f3dfc5" />
+        <path d="M101 284c2-9 18-9 20 0" fill="#bd9b7a" />
+        <rect x="145" y="265" width="74" height="5" rx="2.5" fill="#9caecb" fill-opacity=".85" />
+        <rect x="145" y="277" width="52" height="4" rx="2" fill="#6f809d" fill-opacity=".65" />
+      </g>
+      <g>
+        <circle cx="111" cy="328" r="17" fill="#2c4a4b" stroke="#7ea8a4" />
+        <circle cx="111" cy="324" r="5" fill="#d4ece7" />
+        <path d="M101 339c2-9 18-9 20 0" fill="#7ea8a4" />
+        <rect x="145" y="320" width="74" height="5" rx="2.5" fill="#9caecb" fill-opacity=".85" />
+        <rect x="145" y="332" width="52" height="4" rx="2" fill="#6f809d" fill-opacity=".65" />
+      </g>
+      <path d="M86 358h150" stroke="#52617b" stroke-opacity=".55" />
+      <text x="86" y="374" fill="#91a2bf" font-family="JetBrains Mono, monospace" font-size="8" letter-spacing="1">REGISTRATION</text>
+
+      <rect x="282" y="116" width="454" height="124" rx="13" fill="url(#whoami-showcase-panel)" stroke="#4c5d7d" />
+      <text x="306" y="146" fill="#dfe7f8" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.4">PRIVATE ROLE</text>
+      <text x="306" y="173" fill="#aab8d0" font-family="Inter, sans-serif" font-size="11">A role is assigned privately</text>
+      <text x="306" y="194" fill="#7f91ae" font-family="Inter, sans-serif" font-size="10">Hidden from the rest of the group</text>
+
+      <rect x="608" y="135" width="100" height="88" rx="10" fill="#2a2a35" stroke="#aa8666" />
+      <path d="M658 151c-13 0-23 10-23 23v8l-8 9v8h62v-8l-8-9v-8c0-13-10-23-23-23z" fill="url(#whoami-showcase-role)" />
+      <path d="M644 178h9m11 0h9" stroke="#1b202b" stroke-width="3" stroke-linecap="round" />
+      <path d="M651 190h14" stroke="#1b202b" stroke-width="2" stroke-linecap="round" />
+      <text x="658" y="215" text-anchor="middle" fill="#f0d7b8" font-family="JetBrains Mono, monospace" font-size="7" letter-spacing="1">HIDDEN</text>
+
+      <rect x="282" y="258" width="454" height="126" rx="13" fill="url(#whoami-showcase-panel)" stroke="#4c5d7d" />
+      <text x="306" y="289" fill="#dfe7f8" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.4">QUESTION TURN</text>
+      <text x="306" y="312" fill="#aab8d0" font-family="Inter, sans-serif" font-size="10">Choose a response</text>
+      <g>
+        <rect x="306" y="329" width="102" height="36" rx="8" fill="#263e66" stroke="#7894d4" />
+        <text x="357" y="352" text-anchor="middle" fill="#e1e9ff" font-family="Inter, sans-serif" font-size="11" font-weight="600">Yes</text>
+        <rect x="420" y="329" width="102" height="36" rx="8" fill="#273447" stroke="#62748f" />
+        <text x="471" y="352" text-anchor="middle" fill="#d4deef" font-family="Inter, sans-serif" font-size="11" font-weight="600">No</text>
+        <rect x="534" y="329" width="178" height="36" rx="8" fill="#3a302c" stroke="#a57e61" />
+        <text x="623" y="352" text-anchor="middle" fill="#f0d7b8" font-family="Inter, sans-serif" font-size="10" font-weight="600">Doesn't matter</text>
+      </g>
+
+      <path d="M64 410h672" stroke="#52617b" stroke-opacity=".65" />
+      <g fill="#91a2bf" font-family="JetBrains Mono, monospace" font-size="8" letter-spacing=".6">
+        <text x="64" y="433">REGISTER</text>
+        <text x="214" y="433">VOTE</text>
+        <text x="346" y="433">ASSIGN</text>
+        <text x="478" y="433">QUESTIONS</text>
+        <text x="628" y="433">GUESS / RESULTS</text>
+      </g>
+      <g fill="#bd9b7a">
+        <circle cx="69" cy="447" r="3" />
+        <circle cx="219" cy="447" r="3" />
+        <circle cx="351" cy="447" r="3" />
+        <circle cx="483" cy="447" r="3" />
+        <circle cx="633" cy="447" r="3" />
+      </g>
+      <path d="M69 447h564" stroke="#bd9b7a" stroke-opacity=".25" stroke-dasharray="3 7" />
+    </svg>
+    <figcaption id="whoami-preview-caption">
+      Illustrative group-game preview · not a live Telegram session.
+    </figcaption>
+  </figure>
+)}
