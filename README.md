@@ -17,8 +17,8 @@ Target URL: [https://nefei1.github.io/](https://nefei1.github.io/) — published
 
 ## Requirements
 
-- Node.js 24+
-- npm 10+
+- Node.js 24.22.3
+- npm 11.19.1 (bundled with the pinned Node.js release)+
 
 ## Local development
 

@@ -18,6 +18,7 @@ jobs:
   changes:
     name: Classify changed files
     runs-on: ubuntu-24.04
+    timeout-minutes: 5
     outputs:
       any: ${{ steps.filter.outputs.any }}
       site: ${{ steps.filter.outputs.site }}
@@ -55,6 +56,7 @@ jobs:
     needs: changes
     if: needs.changes.outputs.any == 'true'
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -79,6 +81,7 @@ jobs:
     needs: changes
     if: needs.changes.outputs.site == 'true'
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -109,6 +112,7 @@ jobs:
     needs: [changes, build]
     if: needs.changes.outputs.site == 'true'
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
@@ -156,6 +160,7 @@ jobs:
     needs: [changes, build]
     if: needs.changes.outputs.site == 'true'
     runs-on: ubuntu-24.04
+    timeout-minutes: 20
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -187,6 +192,7 @@ jobs:
     if: needs.changes.outputs.site == 'true' && ((github.event_name == 'push' && github.ref == 'refs/heads/main') || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'))
     needs: [changes, quality, build, browser-tests, lighthouse]
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
     permissions:
       contents: read
       pages: write
@@ -207,6 +213,7 @@ jobs:
     needs: [changes, quality, build, browser-tests, lighthouse, deploy]
     if: always()
     runs-on: ubuntu-24.04
+    timeout-minutes: 5
     steps:
       - name: Verify all checks expected for this change
         env:
