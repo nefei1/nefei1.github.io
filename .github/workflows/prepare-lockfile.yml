@@ -6,7 +6,6 @@ on:
 
 permissions:
   contents: write
-  workflows: write
 
 jobs:
   prepare:
@@ -26,11 +25,12 @@ jobs:
           npm install --no-audit --no-fund
           node --input-type=module -e "import sharp from 'sharp'; console.log('sharp runtime:', sharp.versions.sharp)"
           npm run format
-      - name: Commit generated lockfile and formatting
+      - name: Commit generated lockfile and formatted source
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
+          git reset -- .github/workflows/ci-cd.yml .github/workflows/prepare-lockfile.yml
           if ! git diff --cached --quiet; then
             git commit -m "Prepare reproducible portfolio dependencies"
             git push origin HEAD:portfolio-rebuild
