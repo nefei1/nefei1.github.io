@@ -932,36 +932,6 @@ summary:focus-visible {
   }
 }
 
-@view-transition {
-  navigation: auto;
-}
-
-::view-transition-old(root) {
-  animation: 180ms ease-out both page-out;
-}
-
-::view-transition-new(root) {
-  animation: 260ms ease-out both page-in;
-}
-
-@keyframes page-out {
-  to {
-    opacity: 0;
-  }
-}
-
-@keyframes page-in {
-  from {
-    opacity: 0;
-    transform: translateY(5px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
 @supports (animation-timeline: view()) {
   .work-card,
   .stack-group,
@@ -1628,17 +1598,6 @@ summary:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-copy,
-  .hero-art-wrap,
-  .work-card,
-  .stack-group,
-  .about-copy,
-  .contact-action,
-  ::view-transition-old(root),
-  ::view-transition-new(root) {
-    animation: none !important;
-  }
-
   .hero-copy,
   .hero-art-wrap,
   .work-card,
