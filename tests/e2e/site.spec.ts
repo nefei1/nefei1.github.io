@@ -7,7 +7,7 @@ test("homepage shows the updated content and contact links", async ({ page }) =>
   await expect(page.locator(".hero-section h1")).toHaveClass("sr-only");
   await expect(page.locator(".hero-visual")).toBeVisible();
   await expect(page.locator("#about h2")).toHaveText("Just clicking keys.");
-  await expect(page.locator("#about p")).toHaveText(
+  await expect(page.locator(".about-copy p")).toHaveText(
     "Building things, exploring ideas and figuring out how they work.",
   );
   await expect(page.getByRole("link", { name: /Shinu OS/ })).toHaveAttribute(
