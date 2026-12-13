@@ -4,7 +4,7 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches: [main]
+    branches: [main, portfolio-rebuild]
   workflow_dispatch:
 
 permissions:
