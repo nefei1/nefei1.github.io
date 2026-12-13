@@ -115,7 +115,7 @@ test("social metadata and generated raster assets are present", async ({ page })
     "/og/whoami.png",
     "/apple-touch-icon.png",
   ]) {
-    const response = await page.request.get(asset);
+    const response = await page.request.get(new URL(asset, "http://127.0.0.1:4173").toString());
     expect(response.ok(), asset).toBeTruthy();
     expect(response.headers()["content-type"]).toContain("image/png");
   }

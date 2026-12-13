@@ -4,3 +4,5 @@ dist/
 .lighthouseci/
 playwright-report/
 test-results/
+public/og/*.png
+public/apple-touch-icon.png

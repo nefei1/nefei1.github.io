@@ -19,6 +19,8 @@ const {
 } = Astro.props;
 const canonical = absoluteUrl(Astro.url.pathname);
 const socialImage = absoluteUrl(image);
+const socialImageAlt =
+  title === site.title ? "Kepp — software developer portfolio" : title + " project preview";
 ---
 
 <!doctype html>
@@ -40,10 +42,12 @@ const socialImage = absoluteUrl(image);
     <meta property="og:image" content={socialImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={socialImageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={socialImage} />
+    <meta name="twitter:image:alt" content={socialImageAlt} />
     <title>{title}</title>
     <script
       type="application/ld+json"

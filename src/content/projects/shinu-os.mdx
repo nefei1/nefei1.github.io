@@ -19,8 +19,8 @@ technologies:
     role: "Boot protocol"
   - name: "QEMU / OVMF"
     role: "Virtual hardware and UEFI testing"
-  - name: "JFS v1"
-    role: "Native filesystem"
+  - name: "Jidaifs / JFS v1"
+    role: "Native filesystem format; not IBM JFS"
 ---
 
 import ShinuArchitecture from "../../components/diagrams/ShinuArchitecture.astro";
@@ -49,7 +49,7 @@ The kernel has virtual-memory and address-space foundations, isolated ring-3 pro
 
 ### Storage and filesystems
 
-A filesystem-neutral VFS connects the native JFS v1 filesystem with FAT32 compatibility. The QEMU disk layout keeps the EFI System Partition separate from the JFS root volume. The first-boot workflow provisions the JFS volume in the virtual disk image and preserves it across runs.
+A filesystem-neutral VFS connects the native JFS v1 filesystem with FAT32 compatibility. The QEMU disk layout keeps the EFI System Partition separate from the Jidaifs root volume. The first-boot workflow provisions the Jidaifs volume in the virtual disk image and preserves it across runs.
 
 ### Userland and devices
 
