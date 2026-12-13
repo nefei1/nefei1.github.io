@@ -19,6 +19,7 @@
     "format:check": "prettier --check .",
     "test": "playwright test",
     "test:e2e": "playwright test",
+    "test:workflow": "node --test tests/unit/change-classifier.test.mjs",
     "lighthouse": "lhci autorun --config=lighthouserc.cjs"
   },
   "dependencies": {

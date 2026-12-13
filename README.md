@@ -32,6 +32,7 @@ npm run dev
 ```bash
 npm run format:check
 npm run lint
+npm run test:workflow
 npm run check
 npm run build
 npx playwright install --with-deps chromium firefox webkit
@@ -51,7 +52,7 @@ Social preview images and the Apple touch icon are generated during the producti
 
 ## Publishing
 
-Pull requests targeting main run formatting, lint, Astro and TypeScript checks, a production build, browser tests, accessibility scans, and Lighthouse CI. They never deploy.
+Pull requests targeting main run formatting and workflow-classifier tests. Changes to site source, assets, dependencies, build configuration, tests, or CI run the full lint, Astro/TypeScript checks, production build, cross-browser tests, accessibility scans, and Lighthouse CI. Documentation-only changes skip the site build and browser suites. Pull requests never deploy.
 
 A push to main runs the same checks and deploys the Pages artifact only after all jobs pass. Manual workflow runs from non-main branches are validation-only.
 
