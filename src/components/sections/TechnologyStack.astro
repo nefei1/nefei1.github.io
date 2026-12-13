@@ -19,20 +19,18 @@ const groups = [
 ---
 
 <div class="stack-groups">
-  {
-    groups.map((group, index) => (
-      <section class="stack-group">
-        <div class="stack-group-index">0{index + 1}</div>
-        <div class="stack-group-content">
-          <h3>{group.label}</h3>
-          <p>{group.context}</p>
-          <ul class="stack-tags">
-            {group.items.map((item) => (
-              <li>{item}</li>
-            ))}
-          </ul>
-        </div>
-      </section>
-    ))
-  }
+  {groups.map((group, index) => (
+    <section class="stack-group">
+      <div class="stack-group-index">0{index + 1}</div>
+      <div class="stack-group-content">
+        <h3>{group.label}</h3>
+        <p>{group.context}</p>
+        <ul class="stack-tags">
+          {group.items.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  ))}
 </div>

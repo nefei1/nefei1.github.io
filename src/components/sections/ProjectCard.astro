@@ -34,15 +34,22 @@ const kind = slug === "shinu-os" ? "shinu" : "whoami";
     </div>
     <ProjectArtwork kind={kind} />
     <div class="work-card-copy">
-      <h3>{title}<span aria-hidden="true"> ↗</span></h3>
+      <h3>
+        {title}
+        <span aria-hidden="true"> ↗</span>
+      </h3>
       <p>{summary}</p>
     </div>
     <div class="tag-list">
-      {technologies.slice(0, 4).map((technology) => <span class="tag">{technology.name}</span>)}
+      {technologies.slice(0, 4).map((technology) => (
+        <span class="tag">{technology.name}</span>
+      ))}
     </div>
   </a>
   <div class="work-card-bottom">
-    <span class="card-status"><span class="status-dot"></span> Case study</span>
+    <span class="card-status">
+      <span class="status-dot"></span> Case study
+    </span>
     <a class="text-link" href={repositoryUrl} target="_blank" rel="noopener noreferrer">
       Source code <span aria-hidden="true">↗</span>
     </a>

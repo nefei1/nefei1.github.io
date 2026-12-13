@@ -29,13 +29,17 @@ const socialImage = data.title === "Shinu OS" ? "/og/shinu-os.png" : "/og/whoami
 >
   <main id="main-content" class="project-page">
     <section class="project-hero shell">
-      <a class="back-link" href="/#work"><span aria-hidden="true">←</span> Back to selected work</a>
+      <a class="back-link" href="/#work">
+        <span aria-hidden="true">←</span> Back to selected work
+      </a>
       <div class="project-hero-grid">
         <div>
           <p class="eyebrow">{data.category}</p>
           <h1>{data.title}</h1>
           <p class="project-summary">{data.summary}</p>
-          <div class="project-status"><span class="status-dot"></span> {data.statusLabel}</div>
+          <div class="project-status">
+            <span class="status-dot"></span> {data.statusLabel}
+          </div>
           <a
             class="button button-primary repository-button"
             href={data.repositoryUrl}
@@ -63,7 +67,11 @@ const socialImage = data.title === "Shinu OS" ? "/og/shinu-os.png" : "/og/whoami
         <a href="#project-links">Project links</a>
         <div class="case-sidebar-note">
           <span class="status-dot"></span>
-          <span>Living project<br />Details may evolve.</span>
+          <span>
+            Living project
+            <br />
+            Details may evolve.
+          </span>
         </div>
       </aside>
       <div class="case-content">
@@ -78,14 +86,12 @@ const socialImage = data.title === "Shinu OS" ? "/og/shinu-os.png" : "/og/whoami
           <p class="eyebrow">Technology map</p>
           <h2>What it's built with.</h2>
           <div class="technology-roles">
-            {
-              data.technologies.map((technology) => (
-                <div class="technology-role">
-                  <strong>{technology.name}</strong>
-                  <span>{technology.role}</span>
-                </div>
-              ))
-            }
+            {data.technologies.map((technology) => (
+              <div class="technology-role">
+                <strong>{technology.name}</strong>
+                <span>{technology.role}</span>
+              </div>
+            ))}
           </div>
         </section>
         <section class="project-links" id="project-links">
@@ -108,26 +114,22 @@ const socialImage = data.title === "Shinu OS" ? "/og/shinu-os.png" : "/og/whoami
     </article>
 
     <nav class="project-pagination shell" aria-label="Project navigation">
-      {
-        previous ? (
-          <a href={"/work/" + previous.data.slug + "/"} class="pagination-link">
-            <span class="mono-label">← PREVIOUS PROJECT</span>
-            <strong>{previous.data.title}</strong>
-          </a>
-        ) : (
-          <span />
-        )
-      }
-      {
-        next ? (
-          <a href={"/work/" + next.data.slug + "/"} class="pagination-link pagination-next">
-            <span class="mono-label">NEXT PROJECT →</span>
-            <strong>{next.data.title}</strong>
-          </a>
-        ) : (
-          <span />
-        )
-      }
+      {previous ? (
+        <a href={"/work/" + previous.data.slug + "/"} class="pagination-link">
+          <span class="mono-label">← PREVIOUS PROJECT</span>
+          <strong>{previous.data.title}</strong>
+        </a>
+      ) : (
+        <span />
+      )}
+      {next ? (
+        <a href={"/work/" + next.data.slug + "/"} class="pagination-link pagination-next">
+          <span class="mono-label">NEXT PROJECT →</span>
+          <strong>{next.data.title}</strong>
+        </a>
+      ) : (
+        <span />
+      )}
     </nav>
   </main>
 </SiteLayout>

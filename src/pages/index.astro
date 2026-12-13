@@ -18,15 +18,19 @@ const projects = (await getCollection("projects"))
         <p class="eyebrow hero-eyebrow">
           <span class="status-dot"></span> Software developer · Python / systems
         </p>
-        <h1>Turning ideas<br />into <span>working software.</span></h1>
+        <h1>
+          Turning ideas
+          <br />
+          into <span>working software.</span>
+        </h1>
         <p class="hero-lead">
           I build Python applications and explore low-level systems programming with Rust — from
           user-facing interactions to the foundations underneath.
         </p>
         <div class="hero-actions">
-          <a class="button button-primary" href="#work"
-            >Explore selected work <span aria-hidden="true">↓</span></a
-          >
+          <a class="button button-primary" href="#work">
+            Explore selected work <span aria-hidden="true">↓</span>
+          </a>
           <a
             class="button button-quiet"
             href="https://github.com/nefei1"
@@ -42,13 +46,17 @@ const projects = (await getCollection("projects"))
         </div>
       </div>
       <div class="hero-art-wrap">
-        <div class="hero-art-index">FIG. 01 <span>— SYSTEMS IN MOTION</span></div>
+        <div class="hero-art-index">
+          FIG. 01 <span>— SYSTEMS IN MOTION</span>
+        </div>
         <HeroVisual client:visible />
-        <div class="hero-art-note"><span>01</span> APPLICATION <i></i> <span>02</span> SYSTEM</div>
+        <div class="hero-art-note">
+          <span>01</span> APPLICATION <i></i> <span>02</span> SYSTEM
+        </div>
       </div>
-      <a class="scroll-cue" href="#work" aria-label="Scroll to selected work"
-        ><span></span> Scroll to explore</a
-      >
+      <a class="scroll-cue" href="#work" aria-label="Scroll to selected work">
+        <span></span> Scroll to explore
+      </a>
     </section>
 
     <section class="section work-section" id="work">
@@ -64,19 +72,17 @@ const projects = (await getCollection("projects"))
           </p>
         </div>
         <div class="work-grid">
-          {
-            projects.map((project, index) => (
-              <ProjectCard
-                slug={project.data.slug}
-                title={project.data.title}
-                category={project.data.category}
-                summary={project.data.summary}
-                technologies={project.data.technologies}
-                repositoryUrl={project.data.repositoryUrl}
-                featured={index === 0}
-              />
-            ))
-          }
+          {projects.map((project, index) => (
+            <ProjectCard
+              slug={project.data.slug}
+              title={project.data.title}
+              category={project.data.category}
+              summary={project.data.summary}
+              technologies={project.data.technologies}
+              repositoryUrl={project.data.repositoryUrl}
+              featured={index === 0}
+            />
+          ))}
         </div>
         <div class="work-more">
           <span>Source, decisions, and implementation details.</span>
@@ -96,11 +102,15 @@ const projects = (await getCollection("projects"))
       <div class="shell about-layout">
         <div class="about-aside">
           <p class="eyebrow">02 / About</p>
-          <span class="about-mark" aria-hidden="true">K<span>.</span></span>
+          <span class="about-mark" aria-hidden="true">
+            K<span>.</span>
+          </span>
           <p class="mono-label">INDEPENDENT DEVELOPER</p>
         </div>
         <div class="about-copy">
-          <h2>Curiosity is the starting point. <span>Building is the practice.</span></h2>
+          <h2>
+            Curiosity is the starting point. <span>Building is the practice.</span>
+          </h2>
           <p>
             I'm a self-directed developer interested in how software works at different levels. I
             enjoy building complete projects, understanding the systems behind them, and turning
@@ -143,7 +153,11 @@ const projects = (await getCollection("projects"))
       <div class="shell contact-inner">
         <div>
           <p class="eyebrow">04 / Contact</p>
-          <h2>Have an interesting<br /><span>problem to solve?</span></h2>
+          <h2>
+            Have an interesting
+            <br />
+            <span>problem to solve?</span>
+          </h2>
         </div>
         <div class="contact-action">
           <p>
@@ -159,7 +173,9 @@ const projects = (await getCollection("projects"))
             Find me on GitHub <span aria-hidden="true">↗</span>
           </a>
         </div>
-        <div class="contact-index" aria-hidden="true">LET'S BUILD</div>
+        <div class="contact-index" aria-hidden="true">
+          LET'S BUILD
+        </div>
       </div>
     </section>
   </main>
