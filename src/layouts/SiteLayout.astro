@@ -3,6 +3,7 @@ import "../styles/global.css";
 import SiteHeader from "../components/layout/SiteHeader.astro";
 import SiteFooter from "../components/layout/SiteFooter.astro";
 import { absoluteUrl, site } from "../lib/site";
+import { ClientRouter } from "astro:transitions";
 
 interface Props {
   title?: string;
@@ -60,6 +61,7 @@ const socialImageAlt =
         knowsAbout: ["Python", "Rust", "Systems programming", "Backend development"],
       })}
     />
+    <ClientRouter />
   </head>
   <body>
     <a class="skip-link" href="#main-content">

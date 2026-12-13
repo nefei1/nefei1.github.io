@@ -196,3 +196,32 @@ test("reduced-motion preference keeps content visible without entrance animation
     .evaluate((element) => getComputedStyle(element).animationName);
   expect(animationName).toBe("none");
 });
+
+test("internal navigation uses the client router and browser history", async ({ page }) => {
+  await page.goto("/");
+  await page.evaluate(() => {
+    const state = window as Window & { __astroRouteChanges?: number };
+    state.__astroRouteChanges = 0;
+    document.addEventListener("astro:page-load", () => {
+      state.__astroRouteChanges = (state.__astroRouteChanges ?? 0) + 1;
+    });
+  });
+
+  await page.getByRole("link", { name: /Shinu OS/ }).first().click();
+  await expect(page).toHaveURL(/\/work\/shinu-os\/$/);
+  await expect(page.getByRole("heading", { level: 1, name: "Shinu OS" })).toBeVisible();
+  expect(
+    await page.evaluate(
+      () => (window as Window & { __astroRouteChanges?: number }).__astroRouteChanges,
+    ),
+  ).toBe(1);
+
+  await page.goBack();
+  await expect(page).toHaveURL(/\/$/);
+  await expect(page.getByRole("heading", { level: 1, name: /Turning ideas/ })).toBeVisible();
+  expect(
+    await page.evaluate(
+      () => (window as Window & { __astroRouteChanges?: number }).__astroRouteChanges,
+    ),
+  ).toBe(2);
+});
