@@ -3,7 +3,6 @@ import { getCollection } from "astro:content";
 import SiteLayout from "../layouts/SiteLayout.astro";
 import HeroVisual from "../components/sections/HeroVisual";
 import ProjectCard from "../components/sections/ProjectCard.astro";
-import TechnologyStack from "../components/sections/TechnologyStack.astro";
 import { site } from "../lib/site";
 
 const projects = (await getCollection("projects"))
@@ -13,38 +12,8 @@ const projects = (await getCollection("projects"))
 
 <SiteLayout title={site.title} description={site.description}>
   <main id="main-content">
-    <section class="hero-section shell">
-      <div class="hero-copy">
-        <p class="eyebrow hero-eyebrow">
-          <span class="status-dot"></span> Software developer · Python / systems
-        </p>
-        <h1>
-          Turning ideas
-          <br />
-          into <span>working software.</span>
-        </h1>
-        <p class="hero-lead">
-          I build Python applications and explore low-level systems programming with Rust — from
-          user-facing interactions to the foundations underneath.
-        </p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="#work">
-            Explore selected work <span aria-hidden="true">↓</span>
-          </a>
-          <a
-            class="button button-quiet"
-            href="https://github.com/nefei1"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            GitHub profile <span aria-hidden="true">↗</span>
-          </a>
-        </div>
-        <div class="hero-footnote">
-          <span class="mono-label">CURRENT FOCUS</span>
-          <span>Building complete projects, one system at a time.</span>
-        </div>
-      </div>
+    <section class="hero-section shell" aria-label="Introduction">
+      <h1 class="sr-only">Kepp — personal developer portfolio</h1>
       <div class="hero-art-wrap">
         <div class="hero-art-index">
           FIG. 01 <span>— SYSTEMS IN MOTION</span>
@@ -64,11 +33,10 @@ const projects = (await getCollection("projects"))
         <div class="section-heading">
           <div>
             <p class="eyebrow">01 / Selected work</p>
-            <h2>Built to be explored.</h2>
+            <h2>Selected work.</h2>
           </div>
           <p class="section-intro">
-            Two ongoing projects at different layers of the stack — from a multiplayer application
-            to the foundations of an operating system.
+            A closer look at two projects built around different kinds of problems.
           </p>
         </div>
         <div class="work-grid">
@@ -108,70 +76,37 @@ const projects = (await getCollection("projects"))
           <p class="mono-label">SOFTWARE DEVELOPER</p>
         </div>
         <div class="about-copy">
-          <h2>
-            Curiosity is the starting point. <span>Building is the practice.</span>
-          </h2>
-          <p>
-            I'm a self-directed developer interested in how software works at different levels. I
-            enjoy building complete projects, understanding the systems behind them, and turning
-            ideas into software that can be run, tested, and improved.
-          </p>
-          <p>
-            My work moves between Python application development and low-level experiments with
-            Rust. The common thread is a preference for clear architecture, deliberate trade-offs,
-            and details that make software dependable.
-          </p>
-          <a
-            class="text-link"
-            href="https://github.com/nefei1"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Follow the work on GitHub <span aria-hidden="true">↗</span>
-          </a>
+          <h2>Just clicking keys.</h2>
+          <p>Building things, exploring ideas and figuring out how they work.</p>
         </div>
-      </div>
-    </section>
-
-    <section class="section stack-section" id="stack">
-      <div class="shell">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">03 / Technology</p>
-            <h2>Tools in the work.</h2>
-          </div>
-          <p class="section-intro">
-            Technologies listed by where they appear in the featured projects — not a proficiency
-            ranking.
-          </p>
-        </div>
-        <TechnologyStack />
       </div>
     </section>
 
     <section class="contact-section" id="contact">
       <div class="shell contact-inner">
         <div>
-          <p class="eyebrow">04 / Contact</p>
-          <h2>
-            Have an interesting
-            <br />
-            <span>problem to solve?</span>
-          </h2>
+          <p class="eyebrow">03 / Contact</p>
+          <h2>Get in touch.</h2>
         </div>
         <div class="contact-action">
-          <p>
-            For a conversation about software or the projects above, GitHub is the public place to
-            reach me.
-          </p>
-          <a
-            class="button button-primary"
-            href="https://github.com/nefei1"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Find me on GitHub <span aria-hidden="true">↗</span>
-          </a>
+          <div class="contact-links">
+            <a
+              class="button button-primary"
+              href="https://github.com/nefei1"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GitHub <span aria-hidden="true">↗</span>
+            </a>
+            <a
+              class="button button-quiet"
+              href="https://t.me/Kepptix"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Telegram <span aria-hidden="true">↗</span>
+            </a>
+          </div>
         </div>
         <div class="contact-index" aria-hidden="true">
           LET'S BUILD
