@@ -183,12 +183,14 @@ test("the content remains available when JavaScript is disabled", async ({ brows
   await context.close();
 });
 
-test("reduced-motion preference keeps content visible without entrance animation", async ({ page }) => {
+test("reduced-motion preference keeps content visible without entrance animation", async ({
+  page,
+}) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   await expect(page.locator(".hero-visual")).toBeVisible();
-  const animationName = await page.locator(".hero-copy").evaluate((element) =>
-    getComputedStyle(element).animationName,
-  );
+  const animationName = await page
+    .locator(".hero-copy")
+    .evaluate((element) => getComputedStyle(element).animationName);
   expect(animationName).toBe("none");
 });
