@@ -28,6 +28,8 @@ jobs:
           package-manager-cache: false
       - name: Install dependencies and generate lockfile
         run: npm install --no-audit --no-fund
+      - name: Check Astro and TypeScript
+        run: npm run check
       - name: Build static site
         run: npm run build
       - name: Preserve generated lockfile for review
