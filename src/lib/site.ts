@@ -1,6 +1,6 @@
 export const site = {
   name: "Kepp",
-  title: "Kepp — Software Developer",
+  title: "Kepp",
   description:
     "A personal portfolio by Kepp featuring Shinu OS and Who am I? — two independent software projects.",
   url: "https://nefei1.github.io",
