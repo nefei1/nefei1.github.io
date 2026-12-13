@@ -91,10 +91,7 @@ test("mobile navigation is keyboard and touch discoverable", async ({ page, isMo
 });
 
 test("homepage sections use compact vertical spacing on desktop and mobile", async ({ page }) => {
-  for (const [width, maximumPadding] of [
-    [1440, 80],
-    [390, 56],
-  ]) {
+  for (const [width, maximumPadding] of [[1440, 80], [390, 56]]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/");
     const paddings = await page.locator("#work, #about, #contact").evaluateAll((sections) =>
