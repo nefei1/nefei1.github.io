@@ -266,8 +266,6 @@ summary:focus-visible {
   padding-block: clamp(5.5rem, 10vw, 8.5rem) 7rem;
 }
 
-
-
 .project-hero h1 {
   margin: 1.55rem 0 1.7rem;
   font-family: var(--display);
@@ -282,8 +280,6 @@ summary:focus-visible {
 .not-found h1 span {
   color: var(--accent);
 }
-
-
 
 .button {
   display: inline-flex;
@@ -328,11 +324,6 @@ summary:focus-visible {
 .button span {
   color: inherit;
   font-size: 1rem;
-}
-
-
-.hero-footnote .mono-label {
-  font-size: 0.61rem;
 }
 
 .hero-art-wrap {
@@ -719,15 +710,12 @@ summary:focus-visible {
   font-size: clamp(2.5rem, 5vw, 4.8rem);
 }
 
-
 .about-copy p {
   max-width: 720px;
   color: var(--secondary);
   font-size: 1rem;
   line-height: 1.9;
 }
-
-
 
 .contact-section {
   position: relative;
@@ -759,7 +747,6 @@ summary:focus-visible {
   letter-spacing: -0.08em;
   line-height: 1.02;
 }
-
 
 .contact-index {
   position: absolute;
@@ -830,7 +817,6 @@ summary:focus-visible {
 
 @supports (animation-timeline: view()) {
   .work-card,
-  .stack-group,
   .about-copy,
   .contact-action {
     animation: section-reveal linear both;
@@ -1282,22 +1268,6 @@ summary:focus-visible {
     max-width: 650px;
   }
 
-  .stack-group {
-    grid-template-columns: 42px minmax(0, 1fr);
-    gap: 0.8rem;
-  }
-
-  .stack-group-content {
-    grid-template-columns: 1fr;
-    gap: 0.6rem;
-  }
-
-  .stack-tags {
-    grid-column: 1;
-    grid-row: auto;
-    margin-top: 0.5rem;
-  }
-
   .contact-inner {
     grid-template-columns: 1fr;
     gap: 2.2rem;
@@ -1391,10 +1361,6 @@ summary:focus-visible {
   .work-more {
     align-items: flex-start;
     flex-direction: column;
-  }
-
-  .stack-group {
-    grid-template-columns: 28px minmax(0, 1fr);
   }
 
   .contact-inner h2 {

@@ -4,11 +4,15 @@ import { expect, test } from "@playwright/test";
 test("homepage presents the artwork, About copy, two projects, and contact links", async ({ page }) => {
   await page.goto("/");
   await expect(page).toHaveTitle("Kepp — Software Developer");
-  await expect(page.locator(".hero-section h1")).toHaveText("Kepp — personal developer portfolio");
+  await expect(page.locator(".hero-section h1")).toHaveText(
+    "Kepp — personal developer portfolio",
+  );
   await expect(page.locator(".hero-section h1")).toBeHidden();
   await expect(page.locator(".hero-visual")).toBeVisible();
   await expect(page.getByRole("heading", { name: "Just clicking keys." })).toBeVisible();
-  await expect(page.getByText("Building things, exploring ideas and figuring out how they work.")).toBeVisible();
+  await expect(
+    page.getByText("Building things, exploring ideas and figuring out how they work."),
+  ).toBeVisible();
   await expect(page.getByRole("link", { name: /Shinu OS/ })).toHaveAttribute(
     "href",
     "/work/shinu-os/",
@@ -27,6 +31,11 @@ test("homepage presents the artwork, About copy, two projects, and contact links
     "https://t.me/Kepptix",
   );
   await expect(page.locator(".footer-bottom")).not.toContainText("Designed & built with care.");
+  const person = JSON.parse(
+    (await page.locator('script[type="application/ld+json"]').textContent()) ?? "{}",
+  ) as { sameAs: string[] };
+  expect(person.sameAs).toContain("https://github.com/nefei1");
+  expect(person.sameAs).toContain("https://t.me/Kepptix");
 });
 
 test("primary navigation reaches every homepage section", async ({ page }) => {
