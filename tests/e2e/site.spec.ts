@@ -37,7 +37,7 @@ test(
       (await page.locator('script[type="application/ld+json"]').textContent()) ?? "{}",
     ) as { sameAs: string[] };
     expect(person.sameAs).toContain("https://github.com/nefei1");
-      expect(person.sameAs).toContain("https://t.me/Kepptix");
+    expect(person.sameAs).toContain("https://t.me/Kepptix");
   },
 );
 
