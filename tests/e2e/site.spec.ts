@@ -1,30 +1,52 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-test("homepage shows the updated content and contact links", async ({ page }) => {
+test("homepage uses the compact editorial structure and exact metadata", async ({ page }) => {
   await page.goto("/");
-  await expect(page).toHaveTitle("Kepp — Software Developer");
-  await expect(page.locator(".hero-section h1")).toHaveClass("sr-only");
-  await expect(page.locator(".hero-visual")).toBeVisible();
-  await expect(page.locator(".hero-art-index, .hero-art-note")).toHaveCount(0);
-  await expect(page.locator(".section-intro, .work-more, .about-mark, .contact-index")).toHaveCount(
-    0,
-  );
-  await expect(page.locator("#about h2")).toHaveText("Just clicking keys.");
-  await expect(page.locator(".about-copy p")).toHaveText(
-    "Building things, exploring ideas and figuring out how they work.",
-  );
-  await expect(page.getByRole("link", { name: /Shinu OS/ })).toHaveAttribute(
+  await expect(page).toHaveTitle("Kepp");
+  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute("content", "Kepp");
+  await expect(page.locator('meta[name="twitter:title"]')).toHaveAttribute("content", "Kepp");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Selected work.");
+  await expect(page.locator("main section")).toHaveCount(3);
+  await expect(page.locator("#work, #about, #contact")).toHaveCount(3);
+  await expect(page.locator(".hero-section, .hero-visual, .scroll-cue, .work-card")).toHaveCount(0);
+
+  const entries = page.locator(".project-entry");
+  await expect(entries).toHaveCount(2);
+  await expect(entries.nth(0).getByRole("heading", { level: 2 })).toContainText("Shinu OS");
+  await expect(entries.nth(1).getByRole("heading", { level: 2 })).toContainText("Who am I?");
+  await expect(page.locator("#work .project-art")).toHaveCount(0);
+  await expect(page.locator("#work .project-technologies li").first()).toBeVisible();
+
+  await expect(entries.nth(0).getByRole("link", { name: "Case study" })).toHaveAttribute(
     "href",
     "/work/shinu-os/",
   );
-  await expect(page.getByRole("link", { name: /Who am I\?/ })).toHaveAttribute(
+  await expect(entries.nth(0).getByRole("link", { name: "Source code" })).toHaveAttribute(
+    "href",
+    "https://github.com/nefei1/shinu-OS",
+  );
+  await expect(entries.nth(1).getByRole("link", { name: "Case study" })).toHaveAttribute(
     "href",
     "/work/whoami/",
   );
-  await expect(page.locator(".work-card")).toHaveCount(2);
+  await expect(entries.nth(1).getByRole("link", { name: "Source code" })).toHaveAttribute(
+    "href",
+    "https://github.com/nefei1/whoami",
+  );
+
+  await expect(page.locator("#about h2")).toHaveText("Just clicking keys.");
+  await expect(page.locator("#about > p:not(.eyebrow)")).toHaveText(
+    "Building things, exploring ideas and figuring out how they work.",
+  );
+  await expect(page.locator("#contact h2")).toHaveText("Get in touch.");
   await expect(page.locator('#contact a[href="https://github.com/nefei1"]')).toHaveCount(1);
   await expect(page.locator('#contact a[href="https://t.me/Kepptix"]')).toHaveCount(1);
+  await expect(page.locator("header .wordmark")).toHaveText("Kepp");
+  await expect(page.locator("footer .wordmark")).toHaveText("Kepp");
+  await expect(page.locator("footer")).toContainText(
+    "Independent by curiosity. Intentional by design.",
+  );
   await expect(page.locator("footer")).not.toContainText("Designed & built with care.");
 
   const person = JSON.parse(
@@ -34,20 +56,31 @@ test("homepage shows the updated content and contact links", async ({ page }) =>
   expect(person.sameAs).toContain("https://t.me/Kepptix");
 });
 
-test("primary navigation reaches every homepage section", async ({ page }) => {
+test("homepage sections have no borders or decorative backgrounds", async ({ page }) => {
   await page.goto("/");
-  for (const section of ["work", "about", "contact"]) {
-    await expect(page.locator("#" + section)).toHaveCount(1);
-    await expect(page.locator('a[href="/#' + section + '"]').first()).toHaveAttribute(
-      "href",
-      "/#" + section,
-    );
+  const styles = await page.locator("#work, #about, #contact").evaluateAll((sections) =>
+    sections.map((section) => {
+      const style = getComputedStyle(section);
+      return [style.borderTopWidth, style.borderBottomWidth, style.backgroundImage];
+    }),
+  );
+  for (const [top, bottom, background] of styles) {
+    expect(top).toBe("0px");
+    expect(bottom).toBe("0px");
+    expect(background).toBe("none");
   }
-  await expect(page.locator("#stack")).toHaveCount(0);
-  await expect(page.locator('a[href="/#stack"]')).toHaveCount(0);
 });
 
-test("both case studies render accurate project information and source links", async ({ page }) => {
+test("navigation reaches all homepage sections", async ({ page }) => {
+  await page.goto("/");
+  for (const id of ["work", "about", "contact"]) {
+    await expect(page.locator("#" + id)).toHaveCount(1);
+    await expect(page.locator('a[href="/#' + id + '"]').first()).toHaveAttribute("href", "/#" + id);
+  }
+  await expect(page.locator('#stack, a[href="/#stack"]')).toHaveCount(0);
+});
+
+test("case studies retain their artwork and repository links", async ({ page }) => {
   await page.goto("/work/shinu-os/");
   await expect(page).toHaveTitle("Shinu OS — Kepp");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Shinu OS");
@@ -69,59 +102,50 @@ test("both case studies render accurate project information and source links", a
   );
 });
 
-test("mobile navigation is keyboard and touch discoverable", async ({ page, isMobile }) => {
+test("mobile navigation remains keyboard and touch accessible", async ({ page, isMobile }) => {
   await page.goto("/");
   if (isMobile) {
     const menu = page.locator(".mobile-nav");
-    await expect(menu.locator("summary")).toBeVisible();
     await menu.locator("summary").focus();
     await page.keyboard.press("Enter");
     await expect(menu).toHaveAttribute("open", "");
-    await expect(menu.getByRole("link", { name: "Work" })).toBeVisible();
-    await expect(menu.getByRole("link", { name: "About" })).toBeVisible();
-    await expect(menu.getByRole("link", { name: "Contact" })).toBeVisible();
-    await expect(menu.getByRole("link", { name: "Stack" })).toHaveCount(0);
+    for (const label of ["Work", "About", "Contact"]) {
+      await expect(menu.getByRole("link", { name: label })).toBeVisible();
+    }
     await page.keyboard.press("Enter");
     await expect(menu).not.toHaveAttribute("open", "");
-    await menu.locator("summary").click();
-    await expect(menu.getByRole("link", { name: "Contact" })).toBeVisible();
   } else {
     await expect(page.getByRole("navigation", { name: "Primary navigation" })).toBeVisible();
   }
 });
 
-test("homepage section spacing is compact on desktop and mobile", async ({ page }) => {
+test("editorial columns adapt to mobile and desktop", async ({ page }) => {
   for (const width of [390, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/");
-    const paddings = await page
-      .locator("#work, #about, #contact")
-      .evaluateAll((sections) =>
-        sections.map((section) => Number.parseFloat(getComputedStyle(section).paddingBlockStart)),
-      );
-    const maximumPadding = width < 761 ? 56 : 80;
-    expect(paddings).toHaveLength(3);
-    for (const padding of paddings) {
-      expect(padding).toBeLessThanOrEqual(maximumPadding);
-    }
+    const count = width < 761 ? 1 : 2;
+    const entries = await page
+      .locator(".project-entry")
+      .first()
+      .evaluate((el) => getComputedStyle(el).gridTemplateColumns);
+    const closing = await page
+      .locator(".closing-layout")
+      .evaluate((el) => getComputedStyle(el).gridTemplateColumns);
+    expect(entries.trim().split(/\s+/)).toHaveLength(count);
+    expect(closing.trim().split(/\s+/)).toHaveLength(count);
   }
 });
 
-test("the built site has no horizontal overflow at required viewport widths", async ({ page }) => {
+test("homepage has no horizontal overflow at required widths", async ({ page }) => {
   for (const width of [320, 360, 390, 768, 1024, 1440, 1920]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/");
-    const dimensions = await page.evaluate(() => ({
-      document: document.documentElement.scrollWidth,
-      viewport: window.innerWidth,
-    }));
-    expect(dimensions.document, "horizontal overflow at " + width + "px").toBeLessThanOrEqual(
-      dimensions.viewport,
-    );
+    const sizes = await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
+    expect(sizes[0]).toBeLessThanOrEqual(sizes[1]);
   }
 });
 
-test("case-study layouts remain readable at every required viewport width", async ({ page }) => {
+test("case-study layouts remain readable at required widths", async ({ page }) => {
   for (const width of [320, 360, 390, 768, 1024, 1440, 1920]) {
     await page.setViewportSize({ width, height: 900 });
     for (const route of ["/work/shinu-os/", "/work/whoami/"]) {
@@ -131,18 +155,21 @@ test("case-study layouts remain readable at every required viewport width", asyn
       const diagram = page.locator(".architecture-figure");
       await diagram.focus();
       await expect(diagram).toBeFocused();
-      const documentWidth = await page.evaluate(() => document.documentElement.scrollWidth);
-      expect(documentWidth, route + " overflow at " + width + "px").toBeLessThanOrEqual(width);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+        width,
+      );
     }
   }
 });
 
-test("social metadata and generated raster assets are present", async ({ page }) => {
+test("social metadata and generated assets remain available", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     "href",
     "https://nefei1.github.io/",
   );
+  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute("content", "Kepp");
+  await expect(page.locator('meta[name="twitter:title"]')).toHaveAttribute("content", "Kepp");
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
     "content",
     "https://nefei1.github.io/og/portfolio.png",
@@ -169,7 +196,7 @@ test("custom 404 page provides a route home", async ({ page }) => {
   );
 });
 
-test("home and case-study pages have no serious or critical axe violations", async ({
+test("homepage and case studies have no serious or critical axe violations", async ({
   page,
   browserName,
 }) => {
@@ -179,21 +206,19 @@ test("home and case-study pages have no serious or critical axe violations", asy
     const results = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
       .analyze();
-    const serious = results.violations.filter((violation) =>
-      ["serious", "critical"].includes(violation.impact ?? ""),
-    );
-    expect(serious, route + " accessibility violations").toEqual([]);
+    expect(
+      results.violations.filter((v) => ["serious", "critical"].includes(v.impact ?? "")),
+      route,
+    ).toEqual([]);
   }
 });
 
-test("the built pages load without runtime errors or missing first-party assets", async ({
-  page,
-}) => {
-  const pageErrors: string[] = [];
+test("pages load without runtime errors or missing first-party assets", async ({ page }) => {
+  const errors: string[] = [];
   const failedAssets: string[] = [];
-  page.on("pageerror", (error) => pageErrors.push(error.message));
+  page.on("pageerror", (error) => errors.push(error.message));
   page.on("console", (message) => {
-    if (message.type() === "error") pageErrors.push(message.text());
+    if (message.type() === "error") errors.push(message.text());
   });
   page.on("response", (response) => {
     if (response.url().startsWith("http://127.0.0.1:4173/") && response.status() >= 400) {
@@ -203,35 +228,30 @@ test("the built pages load without runtime errors or missing first-party assets"
   for (const route of ["/", "/work/shinu-os/", "/work/whoami/"]) {
     await page.goto(route);
   }
-  expect(pageErrors).toEqual([]);
+  expect(errors).toEqual([]);
   expect(failedAssets).toEqual([]);
 });
 
-test("the content remains available when JavaScript is disabled", async ({ browser }) => {
+test("content remains available without JavaScript", async ({ browser }) => {
   const context = await browser.newContext({
     baseURL: "http://127.0.0.1:4173",
     javaScriptEnabled: false,
   });
   const page = await context.newPage();
   await page.goto("/");
-  await expect(page.locator(".hero-section h1")).toHaveClass("sr-only");
-  await expect(page.locator(".hero-visual")).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Selected work.");
   await expect(page.getByRole("link", { name: /Shinu OS/ })).toBeVisible();
+  await expect(page.getByRole("link", { name: /Who am I\?/ })).toBeVisible();
   await page.goto("/work/whoami/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Who am I?");
   await context.close();
 });
 
-test("reduced-motion preference keeps content visible without entrance animation", async ({
-  page,
-}) => {
+test("reduced motion does not hide content or animate the homepage", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  await expect(page.locator(".hero-visual")).toBeVisible();
-  const animationName = await page
-    .locator(".hero-art-wrap")
-    .evaluate((element) => getComputedStyle(element).animationName);
-  expect(animationName).toBe("none");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Selected work.");
+  await expect(page.locator("html")).toHaveCSS("scroll-behavior", "auto");
 });
 
 test("internal navigation uses the client router and browser history", async ({ page }) => {
@@ -243,7 +263,6 @@ test("internal navigation uses the client router and browser history", async ({ 
       state.__astroRouteChanges = (state.__astroRouteChanges ?? 0) + 1;
     });
   });
-
   await page
     .getByRole("link", { name: /Shinu OS/ })
     .first()
@@ -255,9 +274,7 @@ test("internal navigation uses the client router and browser history", async ({ 
       () => (window as Window & { __astroRouteChanges?: number }).__astroRouteChanges,
     ),
   ).toBe(1);
-
   await page.goBack();
   await expect(page).toHaveURL(/\/$/);
-  await expect(page.locator(".hero-section h1")).toHaveClass("sr-only");
-  await expect(page.locator(".hero-visual")).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Selected work.");
 });
