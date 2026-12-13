@@ -168,6 +168,42 @@ test("editorial columns adapt to mobile and desktop", async ({ page }) => {
   }
 });
 
+test("mobile homepage typography and spacing are compact without shrinking artwork", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+
+  const metrics = await page.evaluate(() => {
+    const fontSize = (selector: string) =>
+      Number.parseFloat(getComputedStyle(document.querySelector(selector)!).fontSize);
+    const preview = document.querySelector(".project-preview")!.getBoundingClientRect();
+
+    return {
+      workHeading: fontSize(".work-section h1"),
+      projectHeading: fontSize(".project-entry-title"),
+      aboutHeading: fontSize("#about h2"),
+      contactHeading: fontSize("#contact h2"),
+      projectListGap: Number.parseFloat(
+        getComputedStyle(document.querySelector(".project-list")!).gap,
+      ),
+      closingPadding: Number.parseFloat(
+        getComputedStyle(document.querySelector(".closing-layout")!).paddingTop,
+      ),
+      previewRatio: preview.width / preview.height,
+    };
+  });
+
+  expect(metrics.workHeading).toBeLessThanOrEqual(40);
+  expect(metrics.projectHeading).toBeLessThanOrEqual(36);
+  expect(metrics.aboutHeading).toBeLessThanOrEqual(35);
+  expect(metrics.contactHeading).toBeLessThanOrEqual(41);
+  expect(metrics.projectListGap).toBeLessThan(65);
+  expect(metrics.closingPadding).toBeLessThan(30);
+  expect(metrics.previewRatio).toBeGreaterThan(1.5);
+  expect(metrics.previewRatio).toBeLessThan(1.7);
+});
+
 test("homepage has no horizontal overflow at required widths", async ({ page }) => {
   for (const width of [320, 360, 390, 768, 1024, 1440, 1920]) {
     await page.setViewportSize({ width, height: 900 });
