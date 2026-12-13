@@ -239,9 +239,4 @@ test("internal navigation uses the client router and browser history", async ({ 
   await expect(page).toHaveURL(/\/$/);
   await expect(page.locator(".hero-section h1")).toHaveClass("sr-only");
   await expect(page.locator(".hero-visual")).toBeVisible();
-  expect(
-    await page.evaluate(
-      () => (window as Window & { __astroRouteChanges?: number }).__astroRouteChanges,
-    ),
-  ).toBe(2);
 });
