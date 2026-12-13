@@ -16,6 +16,15 @@ test("homepage uses the compact editorial structure and exact metadata", async (
   await expect(entries.nth(0).getByRole("heading", { level: 2 })).toContainText("Shinu OS");
   await expect(entries.nth(1).getByRole("heading", { level: 2 })).toContainText("Who am I?");
   await expect(page.locator("#work .project-art")).toHaveCount(0);
+  await expect(page.locator("#work .project-preview")).toHaveCount(2);
+  await expect(
+    entries.nth(0).getByRole("img", { name: "Shinu OS systems showcase" }),
+  ).toBeVisible();
+  await expect(
+    entries.nth(1).getByRole("img", { name: "Who am I? multiplayer game showcase" }),
+  ).toBeVisible();
+  await expect(entries.nth(0).locator("figcaption")).toContainText("implementation status varies");
+  await expect(entries.nth(1).locator("figcaption")).toContainText("not a live Telegram session");
   await expect(page.locator("#work .project-technologies li").first()).toBeVisible();
 
   await expect(entries.nth(0).getByRole("link", { name: "Case study" })).toHaveAttribute(
@@ -42,6 +51,14 @@ test("homepage uses the compact editorial structure and exact metadata", async (
   await expect(page.locator("#contact h2")).toHaveText("Get in touch.");
   await expect(page.locator('#contact a[href="https://github.com/nefei1"]')).toHaveCount(1);
   await expect(page.locator('#contact a[href="https://t.me/Kepptix"]')).toHaveCount(1);
+  await expect(page.locator("#contact .contact-action-primary")).toHaveAttribute(
+    "href",
+    "https://github.com/nefei1",
+  );
+  await expect(page.locator("#contact .contact-action-secondary")).toHaveAttribute(
+    "href",
+    "https://t.me/Kepptix",
+  );
   await expect(page.locator("header .wordmark")).toHaveText("Kepp");
   await expect(page.locator("footer .wordmark")).toHaveText("Kepp");
   await expect(page.locator("footer")).toContainText(
@@ -124,16 +141,67 @@ test("editorial columns adapt to mobile and desktop", async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/");
     const count = width < 761 ? 1 : 2;
-    const entries = await page
-      .locator(".project-entry")
-      .first()
-      .evaluate((el) => getComputedStyle(el).gridTemplateColumns);
+    const entries = page.locator(".project-entry");
+    const firstInfo = await entries.nth(0).locator(".project-entry-info").boundingBox();
+    const firstPreview = await entries.nth(0).locator(".project-preview").boundingBox();
+    const secondInfo = await entries.nth(1).locator(".project-entry-info").boundingBox();
+    const secondPreview = await entries.nth(1).locator(".project-preview").boundingBox();
     const closing = await page
       .locator(".closing-layout")
       .evaluate((el) => getComputedStyle(el).gridTemplateColumns);
-    expect(entries.trim().split(/\s+/)).toHaveLength(count);
     expect(closing.trim().split(/\s+/)).toHaveLength(count);
+    expect(firstInfo).not.toBeNull();
+    expect(firstPreview).not.toBeNull();
+    expect(secondInfo).not.toBeNull();
+    expect(secondPreview).not.toBeNull();
+    if (width < 761) {
+      expect(firstPreview!.y).toBeGreaterThan(firstInfo!.y + firstInfo!.height - 2);
+      expect(secondPreview!.y).toBeGreaterThan(secondInfo!.y + secondInfo!.height - 2);
+    } else {
+      expect(firstPreview!.x).toBeGreaterThan(firstInfo!.x + firstInfo!.width);
+      expect(secondPreview!.x).toBeLessThan(secondInfo!.x);
+    }
+    for (const preview of [firstPreview!, secondPreview!]) {
+      expect(preview.width / preview.height).toBeGreaterThan(1.5);
+      expect(preview.width / preview.height).toBeLessThan(1.7);
+    }
   }
+});
+
+test("mobile homepage typography and spacing are compact without shrinking artwork", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+
+  const metrics = await page.evaluate(() => {
+    const fontSize = (selector: string) =>
+      Number.parseFloat(getComputedStyle(document.querySelector(selector)!).fontSize);
+    const preview = document.querySelector(".project-preview")!.getBoundingClientRect();
+
+    return {
+      workHeading: fontSize(".work-section h1"),
+      projectHeading: fontSize(".project-entry-title"),
+      aboutHeading: fontSize("#about h2"),
+      contactHeading: fontSize("#contact h2"),
+      projectListGap: Number.parseFloat(
+        getComputedStyle(document.querySelector(".project-list")!).gap,
+      ),
+      closingPadding: Number.parseFloat(
+        getComputedStyle(document.querySelector(".closing-layout")!).paddingTop,
+      ),
+      previewRatio: preview.width / preview.height,
+    };
+  });
+
+  expect(metrics.workHeading).toBeLessThanOrEqual(40);
+  expect(metrics.projectHeading).toBeLessThanOrEqual(36);
+  expect(metrics.aboutHeading).toBeLessThanOrEqual(35);
+  expect(metrics.contactHeading).toBeLessThanOrEqual(41);
+  expect(metrics.projectListGap).toBeLessThan(65);
+  expect(metrics.closingPadding).toBeLessThan(30);
+  expect(metrics.previewRatio).toBeGreaterThan(1.5);
+  expect(metrics.previewRatio).toBeLessThan(1.7);
 });
 
 test("homepage has no horizontal overflow at required widths", async ({ page }) => {
@@ -194,6 +262,19 @@ test("custom 404 page provides a route home", async ({ page }) => {
     "href",
     "/",
   );
+});
+
+test("homepage desktop and mobile visual snapshots are captured", async ({ page }) => {
+  await page.goto("/");
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+  });
+  await expect(page.locator(".project-preview")).toHaveCount(2);
+  await page.screenshot({
+    path: "test-results/homepage-visual.png",
+    fullPage: true,
+    animations: "disabled",
+  });
 });
 
 test("homepage and case studies have no serious or critical axe violations", async ({
