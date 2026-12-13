@@ -17,8 +17,12 @@ test("homepage uses the compact editorial structure and exact metadata", async (
   await expect(entries.nth(1).getByRole("heading", { level: 2 })).toContainText("Who am I?");
   await expect(page.locator("#work .project-art")).toHaveCount(0);
   await expect(page.locator("#work .project-preview")).toHaveCount(2);
-  await expect(entries.nth(0).getByRole("img", { name: "Shinu OS systems showcase" })).toBeVisible();
-  await expect(entries.nth(1).getByRole("img", { name: "Who am I? multiplayer game showcase" })).toBeVisible();
+  await expect(
+    entries.nth(0).getByRole("img", { name: "Shinu OS systems showcase" }),
+  ).toBeVisible();
+  await expect(
+    entries.nth(1).getByRole("img", { name: "Who am I? multiplayer game showcase" }),
+  ).toBeVisible();
   await expect(entries.nth(0).locator("figcaption")).toContainText(
     "implementation status varies",
   );
@@ -227,7 +231,6 @@ test("custom 404 page provides a route home", async ({ page }) => {
     "/",
   );
 });
-
 
 test("homepage desktop and mobile visual snapshots are captured", async ({ page }) => {
   await page.goto("/");
