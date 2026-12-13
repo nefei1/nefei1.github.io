@@ -1,0 +1,90 @@
+---
+interface Props {
+  kind: "shinu" | "whoami";
+}
+const { kind } = Astro.props;
+const participants = [
+  { x: 120, y: 58, label: "01" },
+  { x: 400, y: 58, label: "02" },
+  { x: 120, y: 202, label: "03" },
+  { x: 400, y: 202, label: "04" },
+];
+---
+
+{kind === "shinu" ? (
+  <div class="project-art project-art-shinu" aria-hidden="true">
+    <svg viewBox="0 0 520 260">
+      <defs>
+        <linearGradient id="shinu-line" x1="0" y1="0" x2="1" y2="1">
+          <stop stop-color="#b9c9ff" />
+          <stop offset="1" stop-color="#607bbf" stop-opacity=".2" />
+        </linearGradient>
+      </defs>
+      <path d="M260 28 390 88v84l-130 60-130-60V88z" fill="#19263c" stroke="url(#shinu-line)" />
+      <path
+        d="M260 28v204M130 88l130 62 130-62M130 172l130-62 130 62"
+        fill="none"
+        stroke="#8198d1"
+        stroke-opacity=".48"
+      />
+      <path
+        d="M260 92 320 121v37l-60 28-60-28v-37z"
+        fill="#253b64"
+        stroke="#9ab0ff"
+        stroke-width="1.5"
+      />
+      <circle cx="260" cy="139" r="12" fill="#c6d3ff" />
+      <path d="M66 130h64m260 0h64M260 10V28m0 204v18" stroke="#8299d2" stroke-dasharray="4 7" />
+      <g fill="#a9bcff">
+        <circle cx="66" cy="130" r="4" />
+        <circle cx="454" cy="130" r="4" />
+        <circle cx="260" cy="10" r="4" />
+        <circle cx="260" cy="250" r="4" />
+      </g>
+      <g fill="#9aa9c5" font-family="monospace" font-size="10" letter-spacing="2">
+        <text x="22" y="112">
+          KERNEL
+        </text>
+        <text x="398" y="112">
+          USERLAND
+        </text>
+        <text x="279" y="17">
+          BOOT
+        </text>
+        <text x="278" y="246">
+          STORAGE
+        </text>
+      </g>
+    </svg>
+  </div>
+) : (
+  <div class="project-art project-art-whoami" aria-hidden="true">
+    <svg viewBox="0 0 520 260">
+      <g fill="none" stroke="#50658f" stroke-width="1.5">
+        <path d="M260 130 120 58M260 130 400 58M260 130 120 202M260 130 400 202" />
+        <path d="M120 58h280M120 202h280" stroke-dasharray="3 7" opacity=".55" />
+      </g>
+      <g>
+        <rect x="194" y="88" width="132" height="84" rx="18" fill="#263c66" stroke="#a9bcff" />
+        <path d="M220 118h80M220 137h56" stroke="#d7e0ff" stroke-linecap="round" stroke-width="4" />
+        <circle cx="260" cy="158" r="4" fill="#a9bcff" />
+      </g>
+      {participants.map((participant) => (
+        <g>
+          <circle cx={participant.x} cy={participant.y} r="25" fill="#172238" stroke="#7f95c8" />
+          <circle cx={participant.x} cy={participant.y} r="7" fill="#a9bcff" />
+          <text
+            x={participant.x}
+            y={participant.y + 43}
+            text-anchor="middle"
+            fill="#aab8d2"
+            font-family="monospace"
+            font-size="10"
+          >
+            {participant.label}
+          </text>
+        </g>
+      ))}
+    </svg>
+  </div>
+)}

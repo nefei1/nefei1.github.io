@@ -1,0 +1,72 @@
+---
+title: "Who am I?"
+slug: "whoami"
+summary: "A multiplayer Telegram party game where a bot coordinates hidden roles, group decisions, timed rounds, and player statistics."
+description: "A Python and aiogram application for Telegram group chats, with configurable game stages, private role delivery, scheduled transitions, and persistent statistics."
+category: "Backend engineering / Python"
+order: 2
+featured: true
+repositoryUrl: "https://github.com/nefei1/whoami"
+statusLabel: "Open-source application"
+technologies:
+  - name: "Python 3.12"
+    role: "Application runtime"
+  - name: "aiogram 3"
+    role: "Telegram Bot API and routing"
+  - name: "PostgreSQL"
+    role: "Persistent application data"
+  - name: "SQLAlchemy 2"
+    role: "Asynchronous data access"
+  - name: "Redis"
+    role: "FSM and scheduler storage"
+  - name: "APScheduler"
+    role: "Timed game stages"
+  - name: "Docker Compose"
+    role: "Local application stack"
+---
+
+import WhoamiFlow from "../../components/diagrams/WhoamiFlow.astro";
+
+## Project goal
+
+Who am I? brings a hidden-role guessing game into Telegram group chats. Players join a lobby, suggest and vote on roles, receive private information, then ask questions in the group and try to identify their own role.
+
+The bot manages the session lifecycle so the group can focus on playing rather than coordinating every stage manually.
+
+## Session lifecycle
+
+<WhoamiFlow />
+
+A typical session moves through registration, role suggestions, voting, private role assignment, question turns, guessing, and results. The suggestion, discussion, and voting stages use configurable timers, and players can vote to skip a stage.
+
+## Application design
+
+### Telegram interaction layer
+
+The bot uses aiogram 3 routers and middleware to process Telegram updates. Inline keyboards support the main game interactions, including joining, voting, and answering questions with Yes, No, or Doesn't matter.
+
+### Game state and persistence
+
+PostgreSQL stores users, chats, game sessions, and statistics. SQLAlchemy 2 provides asynchronous database access. Redis stores FSM data and persistent scheduler jobs.
+
+### Time-based coordination
+
+APScheduler handles timed game stages. On startup, active games are reconciled with PostgreSQL state before scheduled jobs resume. This keeps timed transitions tied to persisted session state rather than relying only on in-memory timers.
+
+### Localization and operations
+
+The project supports English and Russian through Fluent Runtime / aiogram-i18n. Docker Compose brings up the bot, PostgreSQL, and Redis. Database migrations run automatically before the bot starts.
+
+## What the repository demonstrates
+
+- A multi-stage group interaction flow with configurable rules.
+- Asynchronous Telegram handlers and structured callback interactions.
+- A persistence layer shared by application workflows and statistics.
+- Scheduled state transitions with startup reconciliation.
+- A containerized development and deployment setup.
+
+## Project links
+
+- [Source repository](https://github.com/nefei1/whoami)
+- [Setup and configuration](https://github.com/nefei1/whoami#run-with-docker-compose)
+- [Screenshots and gameplay](https://github.com/nefei1/whoami#gameplay)

@@ -1,0 +1,68 @@
+---
+title: "Shinu OS"
+slug: "shinu-os"
+summary: "An experimental x86-64 operating system exploring kernel architecture, isolated user processes, and persistent storage."
+description: "A freestanding Rust operating system project for x86-64, developed around a small kernel, isolated userland, and a filesystem designed for experimentation."
+category: "Systems programming / Rust"
+order: 1
+featured: true
+repositoryUrl: "https://github.com/nefei1/shinu-OS"
+statusLabel: "Experimental · active development"
+technologies:
+  - name: "Rust"
+    role: "Freestanding kernel and userland"
+  - name: "no_std"
+    role: "Kernel runtime"
+  - name: "x86-64"
+    role: "Target architecture"
+  - name: "Limine"
+    role: "Boot protocol"
+  - name: "QEMU / OVMF"
+    role: "Virtual hardware and UEFI testing"
+  - name: "Jidaifs / JFS v1"
+    role: "Native filesystem format; not IBM JFS"
+---
+
+import ShinuArchitecture from "../../components/diagrams/ShinuArchitecture.astro";
+
+## Project goal
+
+Shinu is an independent operating-system experiment: a way to work close to the hardware and understand how boot, memory, processes, storage, and userland fit together. It is not a Linux distribution, a finished desktop environment, or a daily-use operating system.
+
+The repository documents a hybrid ISO boot path and direct UEFI boot from a persistent QEMU disk image. The current development workflow is intentionally centered on virtual machines rather than physical-disk installation.
+
+## Architecture at a glance
+
+<ShinuArchitecture />
+
+The kernel is freestanding Rust code. Its documented foundations include CPU and interrupt handling, memory management, and single-CPU preemptive scheduling. The userland work includes isolated ring-3 ELF64 processes, a TTY, a shell, and small freestanding Rust programs.
+
+## Engineering areas
+
+### Boot and platform
+
+Limine provides the boot path for the kernel. The project supports an ISO workflow and a direct UEFI boot flow verified with QEMU and OVMF. The UEFI disk installer targets a regular-file virtual disk image; it is not a physical-disk installer.
+
+### Memory and processes
+
+The kernel has virtual-memory and address-space foundations, isolated ring-3 processes, ELF64 loading, and a small syscall interface. Additional process communication facilities include bounded IPC, shared-memory objects, anonymous mappings, and pipes.
+
+### Storage and filesystems
+
+A filesystem-neutral VFS connects the native JFS v1 filesystem with FAT32 compatibility. The QEMU disk layout keeps the EFI System Partition separate from the Jidaifs root volume. The first-boot workflow provisions the Jidaifs volume in the virtual disk image and preserves it across runs.
+
+### Userland and devices
+
+The public project documentation describes a framebuffer text console, basic PS/2 keyboard and pointer input, a TTY, a shell, and a small userland. VirtIO PCI support is part of the device work.
+
+## Development environment
+
+The supported environment is Linux or WSL2 with Ubuntu, Rust nightly pinned by the repository, and QEMU/OVMF tooling. The repository README documents the exact setup and commands.
+
+This portfolio page is an architectural overview, not a substitute for the repository's build instructions or source. Subsystems are evolving; consult the source and architecture documentation for current implementation details.
+
+## Project links
+
+- [Source repository](https://github.com/nefei1/shinu-OS)
+- [Architecture overview](https://github.com/nefei1/shinu-OS/blob/main/docs/architecture/overview.md)
+- [Technical debt register](https://github.com/nefei1/shinu-OS/blob/main/docs/architecture/technical-debt.md)

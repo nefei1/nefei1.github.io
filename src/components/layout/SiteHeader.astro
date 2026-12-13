@@ -1,0 +1,45 @@
+---
+const links = [
+  { href: "/#work", label: "Work" },
+  { href: "/#about", label: "About" },
+  { href: "/#stack", label: "Stack" },
+  { href: "/#contact", label: "Contact" },
+];
+---
+
+<header class="site-header">
+  <div class="shell header-inner">
+    <a class="wordmark" href="/" aria-label="K. Kepp — home">
+      K<span>.</span>
+    </a>
+    <nav class="desktop-nav" aria-label="Primary navigation">
+      {links.map((link) => (
+        <a href={link.href}>{link.label}</a>
+      ))}
+      <a
+        class="nav-github"
+        href="https://github.com/nefei1"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        GitHub <span aria-hidden="true">↗</span>
+      </a>
+    </nav>
+    <details class="mobile-nav">
+      <summary aria-label="Toggle navigation menu">
+        <span>Menu</span>
+        <svg viewBox="0 0 20 20" aria-hidden="true">
+          <path d="M3 6h14M3 10h14M3 14h14"></path>
+        </svg>
+      </summary>
+      <nav aria-label="Mobile navigation">
+        {links.map((link) => (
+          <a href={link.href}>{link.label}</a>
+        ))}
+        <a href="https://github.com/nefei1" target="_blank" rel="noopener noreferrer">
+          GitHub ↗
+        </a>
+      </nav>
+    </details>
+  </div>
+</header>

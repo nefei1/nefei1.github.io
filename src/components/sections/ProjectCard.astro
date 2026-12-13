@@ -1,0 +1,53 @@
+---
+import ProjectArtwork from "./ProjectArtwork.astro";
+
+interface Props {
+  slug: string;
+  title: string;
+  category: string;
+  summary: string;
+  technologies: { name: string; role: string }[];
+  featured?: boolean;
+  repositoryUrl: string;
+}
+const {
+  slug,
+  title,
+  category,
+  summary,
+  technologies,
+  featured = false,
+  repositoryUrl,
+} = Astro.props;
+const kind = slug === "shinu-os" ? "shinu" : "whoami";
+---
+
+<article class:list={["work-card", { "work-card-featured": featured }]}>
+  <a class="work-card-main" href={"/work/" + slug + "/"}>
+    <div class="work-card-topline">
+      <span class="eyebrow">{category}</span>
+      <span class="work-card-number">{featured ? "01" : "02"} / 02</span>
+    </div>
+    <ProjectArtwork kind={kind} />
+    <div class="work-card-copy">
+      <h3>
+        {title}
+        <span aria-hidden="true"> ↗</span>
+      </h3>
+      <p>{summary}</p>
+    </div>
+    <div class="tag-list">
+      {technologies.slice(0, 4).map((technology) => (
+        <span class="tag">{technology.name}</span>
+      ))}
+    </div>
+  </a>
+  <div class="work-card-bottom">
+    <span class="card-status">
+      <span class="status-dot"></span> Case study
+    </span>
+    <a class="text-link" href={repositoryUrl} target="_blank" rel="noopener noreferrer">
+      Source code <span aria-hidden="true">↗</span>
+    </a>
+  </div>
+</article>
