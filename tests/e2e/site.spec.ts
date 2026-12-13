@@ -216,7 +216,7 @@ test("reduced-motion preference keeps content visible without entrance animation
   await page.goto("/");
   await expect(page.locator(".hero-visual")).toBeVisible();
   const animationName = await page
-    .locator(".hero-copy")
+    .locator(".hero-art-wrap")
     .evaluate((element) => getComputedStyle(element).animationName);
   expect(animationName).toBe("none");
 });
@@ -245,7 +245,8 @@ test("internal navigation uses the client router and browser history", async ({ 
 
   await page.goBack();
   await expect(page).toHaveURL(/\/$/);
-  await expect(page.getByRole("heading", { level: 1, name: /Turning ideas/ })).toBeVisible();
+  await expect(page.locator(".hero-section h1")).toBeHidden();
+  await expect(page.locator(".hero-visual")).toBeVisible();
   expect(
     await page.evaluate(
       () => (window as Window & { __astroRouteChanges?: number }).__astroRouteChanges,
