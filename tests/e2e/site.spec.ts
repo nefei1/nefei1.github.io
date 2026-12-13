@@ -102,7 +102,9 @@ test("homepage sections use compact vertical spacing on desktop and mobile", asy
     );
     expect(paddings).toHaveLength(3);
     for (const padding of paddings) {
-      expect(padding, "section padding at " + width + "px").toBeLessThanOrEqual(maximumPadding);
+      expect(padding, "section padding at " + width + "px").toBeLessThanOrEqual(
+        maximumPadding,
+      );
     }
   }
 });
