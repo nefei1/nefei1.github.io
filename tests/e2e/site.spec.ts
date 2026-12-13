@@ -7,7 +7,7 @@ test("homepage presents the artwork, About copy, two projects, and contact links
   await expect(page.locator(".hero-section h1")).toHaveText(
     "Kepp — personal developer portfolio",
   );
-  await expect(page.locator(".hero-section h1")).toBeHidden();
+  await expect(page.locator(".hero-section h1")).toHaveClass("sr-only");
   await expect(page.locator(".hero-visual")).toBeVisible();
   await expect(page.getByRole("heading", { name: "Just clicking keys." })).toBeVisible();
   await expect(
@@ -201,7 +201,7 @@ test("the content remains available when JavaScript is disabled", async ({ brows
   });
   const page = await context.newPage();
   await page.goto("/");
-  await expect(page.locator(".hero-section h1")).toBeHidden();
+  await expect(page.locator(".hero-section h1")).toHaveClass("sr-only");
   await expect(page.locator(".hero-visual")).toBeVisible();
   await expect(page.getByRole("link", { name: /Shinu OS/ })).toBeVisible();
   await page.goto("/work/whoami/");
@@ -245,7 +245,7 @@ test("internal navigation uses the client router and browser history", async ({ 
 
   await page.goBack();
   await expect(page).toHaveURL(/\/$/);
-  await expect(page.locator(".hero-section h1")).toBeHidden();
+  await expect(page.locator(".hero-section h1")).toHaveClass("sr-only");
   await expect(page.locator(".hero-visual")).toBeVisible();
   expect(
     await page.evaluate(
