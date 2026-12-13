@@ -207,7 +207,10 @@ test("internal navigation uses the client router and browser history", async ({ 
     });
   });
 
-  await page.getByRole("link", { name: /Shinu OS/ }).first().click();
+  await page
+    .getByRole("link", { name: /Shinu OS/ })
+    .first()
+    .click();
   await expect(page).toHaveURL(/\/work\/shinu-os\/$/);
   await expect(page.getByRole("heading", { level: 1, name: "Shinu OS" })).toBeVisible();
   expect(
