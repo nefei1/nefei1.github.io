@@ -51,6 +51,14 @@ test("homepage uses the compact editorial structure and exact metadata", async (
   await expect(page.locator("#contact h2")).toHaveText("Get in touch.");
   await expect(page.locator('#contact a[href="https://github.com/nefei1"]')).toHaveCount(1);
   await expect(page.locator('#contact a[href="https://t.me/Kepptix"]')).toHaveCount(1);
+  await expect(page.locator("#contact .contact-action-primary")).toHaveAttribute(
+    "href",
+    "https://github.com/nefei1",
+  );
+  await expect(page.locator("#contact .contact-action-secondary")).toHaveAttribute(
+    "href",
+    "https://t.me/Kepptix",
+  );
   await expect(page.locator("header .wordmark")).toHaveText("Kepp");
   await expect(page.locator("footer .wordmark")).toHaveText("Kepp");
   await expect(page.locator("footer")).toContainText(
