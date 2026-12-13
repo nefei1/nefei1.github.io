@@ -94,11 +94,8 @@ test("homepage section spacing is compact on desktop and mobile", async ({ page 
   for (const width of [390, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/");
-    const paddings = await page.locator("#work, #about, #contact").evaluateAll(
-      (sections) =>
-        sections.map((section) =>
-          Number.parseFloat(getComputedStyle(section).paddingBlockStart),
-        ),
+    const paddings = await page.locator("#work, #about, #contact").evaluateAll((sections) =>
+      sections.map((section) => Number.parseFloat(getComputedStyle(section).paddingBlockStart)),
     );
     const maximumPadding = width < 761 ? 56 : 80;
     expect(paddings).toHaveLength(3);
