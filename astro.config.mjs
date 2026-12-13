@@ -9,5 +9,7 @@ export default defineConfig({
   output: "static",
   trailingSlash: "always",
   integrations: [react(), mdx(), sitemap()],
-  vite: { plugins: [tailwindcss()] },
+  vite: {
+    plugins: [tailwindcss()],
+  },
 });

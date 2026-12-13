@@ -1,25 +1,32 @@
 ---
-import SiteLayout from "../../layouts/SiteLayout.astro";
-import { projects } from "../../data/projects";
-export function getStaticPaths() { return Object.keys(projects).map((slug) => ({ params: { slug } })); }
-const project = projects[Astro.params.slug ?? ""];
-if (!project) throw new Error("Unknown project");
+import { getCollection, render } from "astro:content";
+import type { CollectionEntry } from "astro:content";
+import ProjectLayout from "../../layouts/ProjectLayout.astro";
+import ProjectArtwork from "../../components/sections/ProjectArtwork.astro";
+
+export async function getStaticPaths() {
+  const projects = await getCollection("projects");
+  return projects.map((project) => ({
+    params: { slug: project.data.slug },
+    props: { project },
+  }));
+}
+
+interface Props {
+  project: CollectionEntry<"projects">;
+}
+
+const { project } = Astro.props as Props;
+const { Content } = await render(project);
+const allProjects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
+const currentIndex = allProjects.findIndex((entry) => entry.id === project.id);
+const previous = allProjects[currentIndex - 1];
+const next = allProjects[currentIndex + 1];
+const artworkKind = project.data.slug === "shinu-os" ? "shinu" : "whoami";
 ---
-<SiteLayout title={project.title + " — Kepp"} description={project.intro}>
-  <main class="container" style="padding-block:clamp(5rem,12vw,9rem)">
-    <a class="link mono" href="/#work">← Back to selected work</a>
-    <div style="margin-top:4rem;max-width:850px">
-      <div class="kicker">{project.category}</div>
-      <h1 style="font-size:clamp(3.5rem,8vw,7rem);margin-block:1.2rem">{project.title}</h1>
-      <p class="lead">{project.intro}</p><p class="mono" style="margin-top:2rem;color:#a9bcff">{project.status}</p>
-      <a class="button primary" style="margin-top:1.5rem" href={project.url} target="_blank" rel="noreferrer">View repository ↗</a>
-    </div>
-    <section class="section" id="project-details"><div class="about-grid">
-      <div><div class="kicker">01 / Overview</div><h2>What it explores.</h2></div>
-      <div><ul style="padding-left:1.2rem;color:#b4bfd1;line-height:2.1">{project.details.map((item) => <li>{item}</li>)}</ul></div>
-    </div></section>
-    <section class="section"><div class="kicker">02 / Technology</div><h2>Tools & foundations.</h2>
-      <div class="stack" style="margin-top:2rem">{project.stack.map((item) => <span>{item}</span>)}</div>
-    </section>
-  </main>
-</SiteLayout>
+<ProjectLayout project={project} previous={previous} next={next}>
+  <Fragment slot="artwork">
+    <ProjectArtwork kind={artworkKind} />
+  </Fragment>
+  <Content />
+</ProjectLayout>

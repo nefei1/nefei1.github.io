@@ -1,0 +1,33 @@
+---
+const groups = [
+  {
+    label: "Application development",
+    items: ["Python", "aiogram 3", "TypeScript", "React", "Astro"],
+    context: "Used in the Telegram game bot and this portfolio.",
+  },
+  {
+    label: "Systems & infrastructure",
+    items: ["Rust", "no_std", "x86_64", "Linux", "QEMU", "Limine"],
+    context: "Used while building and testing the experimental operating system.",
+  },
+  {
+    label: "Data & delivery",
+    items: ["PostgreSQL", "SQLAlchemy", "Redis", "Docker Compose", "GitHub Actions"],
+    context: "Used for persistence, local environments, and automated delivery.",
+  },
+];
+---
+<div class="stack-groups">
+  {groups.map((group, index) => (
+    <section class="stack-group">
+      <div class="stack-group-index">0{index + 1}</div>
+      <div class="stack-group-content">
+        <h3>{group.label}</h3>
+        <p>{group.context}</p>
+        <ul class="stack-tags">
+          {group.items.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+    </section>
+  ))}
+</div>

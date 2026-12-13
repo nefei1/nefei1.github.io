@@ -1,7 +1,0 @@
-export interface Project {
- title:string; category:string; intro:string; status:string; stack:string[]; details:string[]; url:string;
-}
-export const projects:Record<string,Project>={
- "shinu-os":{title:"Shinu OS",category:"Systems programming / Rust",intro:"An experimental x86_64 operating system built to explore the foundations beneath application software.",status:"Experimental · active development",stack:["Rust","no_std","x86_64","Limine","UEFI","ELF64"],details:["Freestanding kernel with a focus on clear subsystem boundaries.","Virtual memory and address-space foundations, with ring-3 process experiments.","ELF64 loading and a small syscall interface for userspace interaction.","JFS filesystem experiments, VFS integration, and FAT32 compatibility.","VirtIO PCI device support and QEMU-based development workflows."],url:"https://github.com/nefei1/shinu-OS"},
- whoami:{title:"Who am I?",category:"Backend engineering / Python",intro:"A multiplayer Telegram game bot where players try to identify their hidden role through questions and group interaction.",status:"Open-source application",stack:["Python 3.12+","aiogram 3","PostgreSQL","SQLAlchemy 2","Redis","Docker"],details:["Telegram bot built on aiogram 3 with asynchronous handlers.","Game flow covering registration, word suggestions, voting, and role assignment.","Turn-based question rounds with structured answer choices.","PostgreSQL persistence using SQLAlchemy 2 and migrations.","Docker Compose-based development and deployment setup."],url:"https://github.com/nefei1/whoami"}
-};

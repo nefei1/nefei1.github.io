@@ -1,14 +1,18 @@
 # Kepp — Developer Portfolio
 
-A dark, technical-editorial portfolio for two public projects: **Shinu OS**, an experimental x86_64 operating system, and **Who am I?**, a multiplayer Telegram game bot.
+A dark, technical-editorial portfolio presenting two public projects: **Shinu OS**, an experimental x86-64 operating system, and **Who am I?**, a multiplayer Telegram game bot.
+
+Target URL: [https://nefei1.github.io/](https://nefei1.github.io/) — published from main after review and merge.
 
 ## Stack
 
-- Astro 7 static site generation
-- TypeScript and responsive CSS with Tailwind CSS 4
-- React integration for future interactive islands
-- MDX-ready content architecture and sitemap generation
-- Playwright and axe-core for browser and accessibility testing
+- Astro 7 static site generation and Astro Content Collections
+- TypeScript strict mode, React 19 islands, and Motion
+- Tailwind CSS 4 through the Vite plugin, with a semantic CSS token system
+- Locally hosted Inter, Space Grotesk, and JetBrains Mono fonts
+- Sharp-generated 1200 × 630 Open Graph cards and touch icon
+- Playwright across Chromium, Firefox, WebKit, and mobile Chromium
+- axe-core accessibility checks and Lighthouse CI budgets
 - GitHub Actions and GitHub Pages
 
 ## Requirements
@@ -16,16 +20,43 @@ A dark, technical-editorial portfolio for two public projects: **Shinu OS**, an 
 - Node.js 24+
 - npm 10+
 
-## Development
+## Local development
 
-```bash
-npm install
+~~~bash
+npm ci
 npm run dev
+~~~
+
+## Quality checks
+
+~~~bash
+npm run format:check
+npm run lint
+npm run check
 npm run build
-```
+npx playwright install --with-deps chromium firefox webkit
+npm test
+npm run lighthouse
+~~~
+
+The browser and Lighthouse suites run against the built static output, not Astro's development server. Lighthouse reports are written to .lighthouseci/ and are not uploaded to a public report service.
+
+## Content
+
+Project case studies live in src/content/projects/ as MDX. Their frontmatter is validated by src/content.config.ts. Add or edit entries there; the collection generates the project detail routes.
+
+The portfolio intentionally features only Shinu OS and Who am I?. Descriptions distinguish experimental work from documented capabilities and link to the public source repositories for current implementation details.
+
+Social preview images and the Apple touch icon are generated during the production build from version-controlled SVG markup in scripts/generate-social-images.mjs.
 
 ## Publishing
 
-Pull requests targeting `main` are validation-only. A successful push to `main` is intended to publish the static output to GitHub Pages through GitHub Actions. Configure **Settings → Pages → Build and deployment → Source → GitHub Actions** and restrict the `github-pages` environment to `main`.
+Pull requests targeting main run formatting, lint, Astro and TypeScript checks, a production build, browser tests, accessibility scans, and Lighthouse CI. They never deploy.
 
-Project descriptions intentionally distinguish experimental work from completed capabilities and are based on the public project repositories.
+A push to main runs the same checks and deploys the Pages artifact only after all jobs pass. Manual workflow runs from non-main branches are validation-only.
+
+Configure **Settings → Pages → Build and deployment → Source → GitHub Actions** and restrict the github-pages environment to the main branch. The workflow itself cannot change those repository settings.
+
+## Architecture
+
+The accepted static-first rendering decision is recorded in [ADR 0001](docs/architecture/decisions/0001-astro-static-site-with-react-islands.md).
