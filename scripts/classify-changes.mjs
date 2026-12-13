@@ -1,7 +1,10 @@
-import { readFile } from "node:fs/promises";
 import { classifyChangedFiles } from "./change-classifier.mjs";
 
-const input = await readFile(0, "utf8");
+let input = "";
+for await (const chunk of process.stdin) {
+  input += chunk;
+}
+
 const result = classifyChangedFiles(input.split(/\r?\n/));
 
 for (const [key, value] of Object.entries(result)) {
