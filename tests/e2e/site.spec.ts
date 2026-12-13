@@ -5,19 +5,18 @@ test("homepage presents the developer and exactly two selected projects", async 
   await page.goto("/");
   await expect(page).toHaveTitle("Kepp — Software Developer");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Turning ideas");
-  await expect(page.getByRole("link", { name: /Read the Shinu OS case study/ })).toHaveAttribute(
+  await expect(page.getByRole("link", { name: /Shinu OS/ })).toHaveAttribute(
     "href",
     "/work/shinu-os/",
   );
-  await expect(page.getByRole("link", { name: /Read the Who am I\? case study/ })).toHaveAttribute(
+  await expect(page.getByRole("link", { name: /Who am I\?/ })).toHaveAttribute(
     "href",
     "/work/whoami/",
   );
   await expect(page.locator(".work-card")).toHaveCount(2);
-  await expect(page.getByRole("link", { name: /GitHub profile/ })).toHaveAttribute(
-    "href",
-    "https://github.com/nefei1",
-  );
+  await expect(
+    page.locator(".hero-actions").getByRole("link", { name: /GitHub profile/ }),
+  ).toHaveAttribute("href", "https://github.com/nefei1");
 });
 
 test("primary navigation reaches every homepage section", async ({ page }) => {
@@ -177,7 +176,7 @@ test("the content remains available when JavaScript is disabled", async ({ brows
   const page = await context.newPage();
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Turning ideas");
-  await expect(page.getByRole("link", { name: /Read the Shinu OS case study/ })).toBeVisible();
+  await expect(page.getByRole("link", { name: /Shinu OS/ })).toBeVisible();
   await page.goto("/work/whoami/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Who am I?");
   await context.close();
