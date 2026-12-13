@@ -1,0 +1,23 @@
+---
+import "../styles/global.css";
+const { title = "Kepp — Developer", description = "Software developer building useful products and exploring systems programming." } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#090d15" />
+    <meta name="description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <header><div class="container nav"><a class="brand" href="/">K<span>.</span></a><nav aria-label="Main navigation"><a href="/#work">Work</a><a href="/#about">About</a><a href="/#contact">Contact</a><a href="https://github.com/nefei1" target="_blank" rel="noreferrer">GitHub ↗</a></nav></div></header>
+    <slot />
+    <footer><div class="container footer-inner"><span>© {new Date().getFullYear()} Kepp · Built with intention.</span><a class="link" href="https://github.com/nefei1">GitHub ↗</a></div></footer>
+  </body>
+</html>

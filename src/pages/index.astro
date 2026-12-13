@@ -1,0 +1,25 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+---
+<SiteLayout title="Kepp — Software Developer" description="Independent software developer focused on Python applications and low-level systems programming.">
+  <main>
+    <section class="container hero">
+      <div>
+        <div class="kicker">Independent developer · nefei1</div>
+        <h1>Ideas into<br /><span style="color:#a9bcff">working systems.</span></h1>
+        <p class="lead">I build software with a focus on clear architecture, reliable behavior, and the details that make a product feel complete. Currently exploring Python applications and low-level systems programming with Rust.</p>
+        <div class="actions"><a class="button primary" href="#work">Explore selected work ↘</a><a class="button" href="https://github.com/nefei1" target="_blank" rel="noreferrer">GitHub profile ↗</a></div>
+      </div>
+      <div class="visual" aria-label="Abstract orbital illustration"><div class="orb"></div><span class="visual-label">SYSTEMS / SOFTWARE / CURIOSITY</span></div>
+    </section>
+    <section class="section" id="work"><div class="container">
+      <div class="section-head"><div><div class="kicker">01 / Selected work</div><h2>Built, not imagined.</h2></div><p class="section-intro">A look at two ongoing projects — from multiplayer product logic to the foundations of an operating system.</p></div>
+      <div class="projects">
+        <a class="project" href="/work/shinu-os/"><span class="kicker">Systems programming · Rust</span><h3>Shinu OS</h3><p>An experimental x86_64 operating system exploring kernel architecture, memory management, userspace processes, and a custom filesystem.</p><div class="tags"><span class="tag">Rust · no_std</span><span class="tag">x86_64</span><span class="tag">UEFI / BIOS</span><span class="tag">Kernel</span></div></a>
+        <a class="project" href="/work/whoami/"><span class="kicker">Backend · Python</span><h3>Who am I?</h3><p>A Telegram multiplayer word-guessing game bot, built around group sessions, role assignment, voting, and turn-based interaction.</p><div class="tags"><span class="tag">Python</span><span class="tag">aiogram 3</span><span class="tag">PostgreSQL</span><span class="tag">Docker</span></div></a>
+      </div>
+    </div></section>
+    <section class="section" id="about"><div class="container"><div class="kicker">02 / About</div><div class="about-grid"><h2>Curiosity, structure, and a bias for building.</h2><div><p>I’m an independent software developer interested in how software works across the stack — from application behavior and data models to operating-system internals.</p><p>I value understandable code, deliberate engineering decisions, and finishing the details that turn an implementation into a dependable project.</p><div class="stack"><span>Python</span><span>Rust</span><span>TypeScript</span><span>PostgreSQL</span><span>Linux</span><span>Docker</span><span>Git</span></div></div></div></div></section>
+    <section class="section" id="contact"><div class="container"><div class="kicker">03 / Contact</div><div class="section-head"><h2>Let’s build something<br />worth using.</h2><p class="section-intro">For collaboration or a conversation about software engineering, the best place to reach me is GitHub.</p></div><a class="button primary" href="https://github.com/nefei1" target="_blank" rel="noreferrer">Find me on GitHub ↗</a></div></section>
+  </main>
+</SiteLayout>
